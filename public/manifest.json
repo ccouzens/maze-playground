@@ -20,7 +20,7 @@
     }
   ],
   "start_url": "https://storage.googleapis.com/maze-playground/game.html",
-  "display": "standalone",
+  "display": "fullscreen",
   "categories": ["games"],
   "description": "Maze puzzles for your amusement",
   "scope": "https://storage.googleapis.com/maze-playground/"
