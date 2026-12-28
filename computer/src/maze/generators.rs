@@ -118,31 +118,26 @@ pub fn generate_maze_with_aldous_broder(
     maze
 }
 
-fn nth_unvisited(unvisited: &[bool], width: usize, n: usize) -> (usize, usize) {
-    let idx = unvisited
-        .iter()
-        .enumerate()
-        .filter(|&(_, &is_unvisited)| is_unvisited)
-        .nth(n)
-        .unwrap()
-        .0;
-    (idx % width, idx / width)
-}
-
 pub fn generate_maze_with_wilsons_algorithm(
     rng: &mut impl rand::Rng,
     width: usize,
     height: usize,
 ) -> Maze {
     let mut maze = Maze::new(width, height).unwrap();
-    let mut unvisited_count = width * height;
-    let mut unvisited = vec![true; unvisited_count];
-    let first = nth_unvisited(&unvisited, width, rng.random_range(0..unvisited_count));
-    unvisited[first.1 * width + first.0] = false;
-    unvisited_count -= 1;
+    let total_cells = width * height;
+    let mut unvisited = vec![true; total_cells];
+    unvisited[0] = false;
+    let mut cursor = 1;
 
-    while unvisited_count > 0 {
-        let mut cell = nth_unvisited(&unvisited, width, rng.random_range(0..unvisited_count));
+    loop {
+        while cursor < total_cells && !unvisited[cursor] {
+            cursor += 1;
+        }
+        if cursor == total_cells {
+            break;
+        }
+
+        let mut cell = (cursor % width, cursor / width);
         let mut path = vec![cell];
         while unvisited[cell.1 * width + cell.0] {
             cell = random_neighbour(rng, cell.0, cell.1, width, height);
@@ -155,11 +150,7 @@ pub fn generate_maze_with_wilsons_algorithm(
 
         for (a, b) in path.iter().zip(path.iter().skip(1)) {
             maze.connect_pair(a.0, a.1, b.0, b.1);
-            let idx = a.1 * width + a.0;
-            if unvisited[idx] {
-                unvisited[idx] = false;
-                unvisited_count -= 1;
-            }
+            unvisited[a.1 * width + a.0] = false;
         }
     }
 
