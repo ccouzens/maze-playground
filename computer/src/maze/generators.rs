@@ -128,6 +128,7 @@ pub fn generate_maze_with_wilsons_algorithm(
     let mut unvisited = vec![true; total_cells];
     unvisited[0] = false;
     let mut cursor = 1;
+    let mut path = Vec::new();
 
     loop {
         while cursor < total_cells && !unvisited[cursor] {
@@ -138,7 +139,8 @@ pub fn generate_maze_with_wilsons_algorithm(
         }
 
         let mut cell = (cursor % width, cursor / width);
-        let mut path = vec![cell];
+        path.clear();
+        path.push(cell);
         while unvisited[cell.1 * width + cell.0] {
             cell = random_neighbour(rng, cell.0, cell.1, width, height);
             if let Some(position) = path.iter().position(|&c| c == cell) {
