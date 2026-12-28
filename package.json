@@ -1,7 +1,7 @@
 {
   "scripts": {
     "compile-computer": "cd computer; cargo build --target=wasm32-unknown-unknown --release",
-    "optimise-and-copy-computer": "wasm-opt -O3 --enable-bulk-memory-opt -o src/computer.wasm computer/target/wasm32-unknown-unknown/release/computer.wasm",
+    "optimise-and-copy-computer": "wasm-opt -O3 --enable-bulk-memory-opt --enable-sign-ext --enable-nontrapping-float-to-int --strip-debug --strip-producers --vacuum -o src/computer.wasm computer/target/wasm32-unknown-unknown/release/computer.wasm",
     "dev": "vite",
     "build": "vite build && vite build --mode playground",
     "preview": "vite preview",
