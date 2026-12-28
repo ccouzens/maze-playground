@@ -1,5 +1,3 @@
-use std::collections::BTreeSet;
-
 use rand::RngExt;
 
 use super::Maze;
@@ -100,20 +98,35 @@ pub fn generate_maze_with_aldous_broder(
     height: usize,
 ) -> Maze {
     let mut maze = Maze::new(width, height).unwrap();
-    let mut visited = BTreeSet::new();
+    let total_cells = width * height;
+    let mut visited = vec![false; total_cells];
 
     let mut cell = (rng.random_range(0..width), rng.random_range(0..height));
+    visited[cell.1 * width + cell.0] = true;
+    let mut visited_count = 1;
 
-    visited.insert(cell);
-
-    while visited.len() != width * height {
+    while visited_count != total_cells {
         let next_cell = random_neighbour(rng, cell.0, cell.1, width, height);
-        if visited.insert(next_cell) {
+        let next_idx = next_cell.1 * width + next_cell.0;
+        if !visited[next_idx] {
+            visited[next_idx] = true;
+            visited_count += 1;
             maze.connect_pair(cell.0, cell.1, next_cell.0, next_cell.1);
         }
         cell = next_cell;
     }
     maze
+}
+
+fn nth_unvisited(unvisited: &[bool], width: usize, n: usize) -> (usize, usize) {
+    let idx = unvisited
+        .iter()
+        .enumerate()
+        .filter(|&(_, &is_unvisited)| is_unvisited)
+        .nth(n)
+        .unwrap()
+        .0;
+    (idx % width, idx / width)
 }
 
 pub fn generate_maze_with_wilsons_algorithm(
@@ -122,20 +135,16 @@ pub fn generate_maze_with_wilsons_algorithm(
     height: usize,
 ) -> Maze {
     let mut maze = Maze::new(width, height).unwrap();
-    let mut unvisited: BTreeSet<(usize, usize)> = maze.every_cell().collect();
-    let first = *unvisited
-        .iter()
-        .nth(rng.random_range(0..unvisited.len()))
-        .unwrap();
-    unvisited.remove(&first);
+    let mut unvisited_count = width * height;
+    let mut unvisited = vec![true; unvisited_count];
+    let first = nth_unvisited(&unvisited, width, rng.random_range(0..unvisited_count));
+    unvisited[first.1 * width + first.0] = false;
+    unvisited_count -= 1;
 
-    while !unvisited.is_empty() {
-        let mut cell = *unvisited
-            .iter()
-            .nth(rng.random_range(0..unvisited.len()))
-            .unwrap();
+    while unvisited_count > 0 {
+        let mut cell = nth_unvisited(&unvisited, width, rng.random_range(0..unvisited_count));
         let mut path = vec![cell];
-        while unvisited.contains(&cell) {
+        while unvisited[cell.1 * width + cell.0] {
             cell = random_neighbour(rng, cell.0, cell.1, width, height);
             if let Some(position) = path.iter().position(|&c| c == cell) {
                 path.truncate(position + 1);
@@ -146,7 +155,11 @@ pub fn generate_maze_with_wilsons_algorithm(
 
         for (a, b) in path.iter().zip(path.iter().skip(1)) {
             maze.connect_pair(a.0, a.1, b.0, b.1);
-            unvisited.remove(a);
+            let idx = a.1 * width + a.0;
+            if unvisited[idx] {
+                unvisited[idx] = false;
+                unvisited_count -= 1;
+            }
         }
     }
 
