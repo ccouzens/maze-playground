@@ -1,6 +1,5 @@
 pub mod printers;
 use printers::{BitmapRenderer, BlockPrinter, BoxDrawingPrinter};
-use std::fmt::Write;
 
 pub mod generators;
 /// A rectangular grid of cells with passageways or walls connecting or isolating them in the 4 cardinal directions
@@ -82,25 +81,11 @@ impl Maze {
         BitmapRenderer { maze: self }
     }
 
-    /// Create an SVG path representing the walls of this maze.
-    /// The native coordinate space is (0,0) top left, (1, 1) bottom right.
-    /// Use the scale values to better fit your viewbox.
+    /// Create an SVG path representing the walls of this maze in cell coordinates,
+    /// with `(0, 0)` at the top left and `(width, height)` at the bottom right.
     /// https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d#path_commands
-    pub fn walls_to_svg_path(&self, scale_x: f64, scale_y: f64) -> String {
-        let scale_x = scale_x / self.width as f64;
-        let scale_y = scale_y / self.height as f64;
+    pub fn walls_to_svg_path(&self) -> String {
         let mut output = String::new();
-        let mut draw_line = |x1: usize, y1: usize, x2: usize, y2: usize| {
-            write!(
-                &mut output,
-                "M{} {} {} {}",
-                x1 as f64 * scale_x,
-                y1 as f64 * scale_y,
-                x2 as f64 * scale_x,
-                y2 as f64 * scale_y
-            )
-            .unwrap();
-        };
 
         // vertical walls
         for x in 0..=self.width {
@@ -113,7 +98,12 @@ impl Maze {
                 }
 
                 if y1 != y {
-                    draw_line(x, y, x, y1);
+                    output.push('M');
+                    push_usize(&mut output, x);
+                    output.push(' ');
+                    push_usize(&mut output, y1);
+                    output.push('V');
+                    push_usize(&mut output, y);
                 }
 
                 y += 1;
@@ -131,7 +121,12 @@ impl Maze {
                 }
 
                 if x1 != x {
-                    draw_line(x, y, x1, y);
+                    output.push('M');
+                    push_usize(&mut output, x1);
+                    output.push(' ');
+                    push_usize(&mut output, y);
+                    output.push('H');
+                    push_usize(&mut output, x);
                 }
 
                 x += 1;
@@ -141,38 +136,43 @@ impl Maze {
         output
     }
 
-    pub fn path_to_svg_path(&self, scale_x: f64, scale_y: f64) -> String {
-        let scale_x = scale_x / self.width as f64;
-        let scale_y = scale_y / self.height as f64;
-        let mut a = (-0.5, self.height as f64 - 1.0);
-        let mut output = format!("M{} {}", (a.0 + 0.5) * scale_x, (a.1 + 0.5) * scale_y);
-        let mut draw_line = |b: &(f64, f64), a: &mut (f64, f64)| {
-            if b.0 != a.0 {
-                write!(&mut output, "H{}", (b.0 + 0.5) * scale_x)
-            } else {
-                write!(&mut output, "V{}", (b.1 + 0.5) * scale_y)
-            }
-            .unwrap();
-            *a = *b;
-        };
+    pub fn path_to_svg_path(&self) -> String {
+        if self.width == 0 || self.height == 0 {
+            return String::new();
+        }
 
-        let mut path_iter = self
-            .path
-            .iter()
-            .map(|p| (p.0 as f64, p.1 as f64))
-            .peekable();
-        while let Some(b) = path_iter.next() {
-            if path_iter
-                .peek()
-                .map(|c| c.0 != a.0 && c.1 != a.1)
-                .unwrap_or(true)
-            {
-                draw_line(&b, &mut a)
+        let mut output = String::from("M0 ");
+        push_half(&mut output, self.height - 1);
+
+        // `None` represents the virtual entry point immediately left of `(0, height - 1)`.
+        let mut prev: Option<(usize, usize)> = None;
+        let mut path_iter = self.path.iter().copied().peekable();
+        while let Some(cell) = path_iter.next() {
+            let is_corner = match path_iter.peek() {
+                Some(&next) => {
+                    let prev_y = prev.map_or(self.height - 1, |p| p.1);
+                    let same_col = prev.is_some_and(|p| p.0 == next.0);
+                    let same_row = prev_y == next.1;
+                    !same_col && !same_row
+                }
+                None => true,
+            };
+
+            if is_corner {
+                if prev.is_none_or(|p| p.0 != cell.0) {
+                    output.push('H');
+                    push_half(&mut output, cell.0);
+                } else {
+                    output.push('V');
+                    push_half(&mut output, cell.1);
+                }
+                prev = Some(cell);
             }
         }
 
-        if self.path.last().cloned() == Some((self.width - 1, 0)) {
-            write!(&mut output, "H{}", self.width).unwrap();
+        if self.path.last().copied() == Some((self.width - 1, 0)) {
+            output.push('H');
+            push_usize(&mut output, self.width);
         }
 
         output
@@ -351,9 +351,40 @@ impl Maze {
     }
 }
 
+fn push_usize(output: &mut String, mut value: usize) {
+    let mut buf = [0u8; 20];
+    let mut i = buf.len();
+    loop {
+        i -= 1;
+        buf[i] = b'0' + (value % 10) as u8;
+        value /= 10;
+        if value == 0 {
+            break;
+        }
+    }
+    for &byte in &buf[i..] {
+        output.push(byte as char);
+    }
+}
+
+fn push_half(output: &mut String, whole: usize) {
+    push_usize(output, whole);
+    output.push_str(".5");
+}
+
 #[cfg(test)]
 mod test {
     use super::Maze;
+
+    fn horizontal_zig() -> Maze {
+        let mut maze = Maze::new(3, 2).unwrap();
+        maze.connect_pair(0, 1, 0, 0);
+        maze.connect_pair(0, 0, 1, 0);
+        maze.connect_pair(1, 0, 1, 1);
+        maze.connect_pair(1, 1, 2, 1);
+        maze.connect_pair(2, 1, 2, 0);
+        maze
+    }
 
     #[test]
     fn test_print_horizontal_zig() {
@@ -366,12 +397,38 @@ mod test {
 "
         .trim_start();
 
+        assert_eq!(expected, format!("{}", horizontal_zig().as_block_printer()));
+    }
+
+    #[test]
+    fn test_walls_to_svg_path() {
+        let maze = horizontal_zig();
+        assert_eq!(
+            maze.walls_to_svg_path(),
+            "M0 0V1M1 1V2M2 0V1M3 1V2M0 0H3M0 2H3"
+        );
+    }
+
+    #[test]
+    fn test_path_to_svg_path_start_and_solved() {
+        let mut maze = horizontal_zig();
+        assert_eq!(maze.path_to_svg_path(), "M0 1.5H0.5");
+
+        assert!(maze.move_to_cell(0, 0));
+        assert!(maze.move_to_cell(1, 0));
+        assert_eq!(maze.path_to_svg_path(), "M0 1.5H0.5V0.5H1.5");
+
+        assert!(maze.move_to_cell(1, 1));
+        assert!(maze.move_to_cell(2, 1));
+        assert!(maze.move_to_cell(2, 0));
+        assert_eq!(maze.path_to_svg_path(), "M0 1.5H0.5V0.5H1.5V1.5H2.5V0.5H3");
+    }
+
+    #[test]
+    fn test_path_to_svg_path_straight_from_entry() {
         let mut maze = Maze::new(3, 2).unwrap();
-        maze.connect_pair(0, 1, 0, 0);
-        maze.connect_pair(0, 0, 1, 0);
-        maze.connect_pair(1, 0, 1, 1);
-        maze.connect_pair(1, 1, 2, 1);
-        maze.connect_pair(2, 1, 2, 0);
-        assert_eq!(expected, format!("{}", maze.as_block_printer()));
+        maze.connect_pair(0, 1, 1, 1);
+        assert!(maze.move_to_cell(1, 1));
+        assert_eq!(maze.path_to_svg_path(), "M0 1.5H1.5");
     }
 }

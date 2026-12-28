@@ -83,13 +83,13 @@ pub unsafe extern "C" fn free_maze(maze: &mut Maze) {
 
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn maze_walls_svg_path(maze: &Maze) -> &'static String {
-    let path = maze.walls_to_svg_path(maze.width() as f64, maze.height() as f64);
+    let path = maze.walls_to_svg_path();
     Box::leak(Box::new(path))
 }
 
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn maze_path_svg_path(maze: &Maze) -> &'static String {
-    let path = maze.path_to_svg_path(maze.width() as f64, maze.height() as f64);
+    let path = maze.path_to_svg_path();
     Box::leak(Box::new(path))
 }
 
