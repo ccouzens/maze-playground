@@ -60,6 +60,7 @@ pub fn generate_maze_with_sidewinder_algorithm(
     maze
 }
 
+#[inline(never)]
 fn random_neighbour(
     rng: &mut impl rand::Rng,
     x: usize,
@@ -67,29 +68,25 @@ fn random_neighbour(
     width: usize,
     height: usize,
 ) -> (usize, usize) {
-    let mut candidates = [None; 4];
+    let mut candidates = [(0, 0); 4];
     let mut len = 0;
     if x > 0 {
-        candidates[0] = Some((x - 1, y));
+        candidates[len] = (x - 1, y);
         len += 1;
     }
     if y > 0 {
-        candidates[1] = Some((x, y - 1));
+        candidates[len] = (x, y - 1);
         len += 1;
     }
     if x + 1 < width {
-        candidates[2] = Some((x + 1, y));
+        candidates[len] = (x + 1, y);
         len += 1;
     }
     if y + 1 < height {
-        candidates[3] = Some((x, y + 1));
+        candidates[len] = (x, y + 1);
         len += 1;
     }
-    candidates
-        .iter()
-        .filter_map(|c| *c)
-        .nth(rng.random_range(0..len))
-        .unwrap()
+    candidates[rng.random_range(0..len)]
 }
 
 pub fn generate_maze_with_aldous_broder(
