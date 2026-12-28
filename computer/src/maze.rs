@@ -342,21 +342,12 @@ impl Maze {
     }
 }
 
-fn push_usize(output: &mut Vec<u8>, mut value: usize) {
-    const MAX_DIGITS: usize = usize::MAX.ilog10() as usize + 1;
-    let mut buf = [0u8; MAX_DIGITS];
-    let mut start = buf.len();
-    for (i, slot) in buf.iter_mut().enumerate().rev() {
-        *slot = b'0' + (value % 10) as u8;
-        value /= 10;
-        start = i;
-        if value == 0 {
-            break;
-        }
+fn push_usize(output: &mut Vec<u8>, value: usize) {
+    debug_assert!(value < 100);
+    if value >= 10 {
+        output.push(b'0' + (value / 10) as u8);
     }
-    for &byte in &buf[start..] {
-        output.push(byte);
-    }
+    output.push(b'0' + (value % 10) as u8);
 }
 
 fn push_half(output: &mut Vec<u8>, whole: usize) {
