@@ -21,6 +21,7 @@ export default defineConfig(({ mode }) => {
       },
     ],
     build: {
+      modulePreload: false,
       sourcemap: true,
       assetsInlineLimit: 0,
       emptyOutDir: isFirstBuildTarget,
