@@ -352,17 +352,18 @@ impl Maze {
 }
 
 fn push_usize(output: &mut String, mut value: usize) {
-    let mut buf = [0u8; 20];
-    let mut i = buf.len();
-    loop {
-        i -= 1;
-        buf[i] = b'0' + (value % 10) as u8;
+    const MAX_DIGITS: usize = usize::MAX.ilog10() as usize + 1;
+    let mut buf = [0u8; MAX_DIGITS];
+    let mut start = buf.len();
+    for (i, slot) in buf.iter_mut().enumerate().rev() {
+        *slot = b'0' + (value % 10) as u8;
         value /= 10;
+        start = i;
         if value == 0 {
             break;
         }
     }
-    for &byte in &buf[i..] {
+    for &byte in &buf[start..] {
         output.push(byte as char);
     }
 }
