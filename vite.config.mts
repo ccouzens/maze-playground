@@ -3,14 +3,15 @@ import { defineConfig } from "vite";
 
 export default defineConfig(({ mode }) => {
   const isPlayground = mode === "playground";
+  const isFirstBuildTarget = !isPlayground;
 
   return {
     base: "",
     build: {
       sourcemap: true,
       assetsInlineLimit: 0,
-      emptyOutDir: !isPlayground,
-      copyPublicDir: !isPlayground,
+      emptyOutDir: isFirstBuildTarget,
+      copyPublicDir: isFirstBuildTarget,
       rolldownOptions: {
         input: isPlayground
           ? resolve(import.meta.dirname, "rendering-playground.html")
