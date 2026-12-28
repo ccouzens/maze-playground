@@ -8,6 +8,9 @@ edition = "2024"
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[features]
+playground = []
+
 [dependencies]
 rand = { version = "0.10.4", default-features = false }
 rand_core = "0.10.1"

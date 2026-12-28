@@ -1,5 +1,7 @@
 pub mod maze;
-use maze::{Maze, printers::BitmapRenderer};
+use maze::Maze;
+#[cfg(feature = "playground")]
+use maze::printers::BitmapRenderer;
 
 #[link(wasm_import_module = "random")]
 unsafe extern "C" {
@@ -66,11 +68,13 @@ pub unsafe extern "C" fn maze_is_solved(maze: &Maze) -> bool {
     maze.is_solved()
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn maze_walls_ptr(maze: &Maze) -> *const bool {
     maze.walls().as_ptr()
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn maze_walls_length(maze: &Maze) -> usize {
     maze.walls().len()
@@ -118,42 +122,50 @@ pub unsafe extern "C" fn maze_move_direction(maze: &mut Maze, direction: u32) ->
     maze.move_direction(direction)
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn maze_to_bitmap_renderer(maze: &'_ Maze) -> &'static BitmapRenderer<'_> {
     let b = maze.as_bitmap_printer();
     Box::leak(Box::new(b))
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn free_bitmap_renderer(bitmap: &mut BitmapRenderer) {
     drop(unsafe { Box::from_raw(bitmap) })
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn bitmap_renderer_width(bitmap: &BitmapRenderer) -> usize {
     bitmap.width()
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn bitmap_renderer_height(bitmap: &BitmapRenderer) -> usize {
     bitmap.height()
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn bitmap_renderer_to_bitmap(bitmap: &BitmapRenderer) -> &'static Vec<u8> {
     Box::leak(Box::new(bitmap.to_bitmap()))
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn vec_u8_ptr(vec: &Vec<u8>) -> *const u8 {
     vec.as_ptr()
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn vec_u8_length(vec: &Vec<u8>) -> usize {
     vec.len()
 }
 
+#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn free_vec_u8(vec: &mut Vec<u8>) {
     drop(unsafe { Box::from_raw(vec) })

@@ -1,3 +1,4 @@
+import computerPlaygroundFile from "./computer-playground.wasm?url";
 import { imageBitmap, initializeComputer } from "./computer";
 import { svg } from "./renderers/svg";
 import { image } from "./renderers/image";
@@ -33,9 +34,8 @@ export async function putMazeOnPage() {
     ["bitmapRenderer", bitmapRenderer],
     ["webGL", webGL],
   ];
-  const computer = await measureAsync(
-    ["initializeComputer"],
-    initializeComputer,
+  const computer = await measureAsync(["initializeComputer"], () =>
+    initializeComputer(computerPlaygroundFile),
   );
   const renderers: [string, (props: RenderProps) => Promise<void>][] = [];
   for (const [name, initRenderer] of initRenderers) {
