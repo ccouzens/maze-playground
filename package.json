@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "compile-computer": "cd computer; cargo build --target=wasm32-unknown-unknown --release",
+    "compile-computer": "cd computer; RUSTFLAGS=\"-Zunstable-options -Cpanic=immediate-abort\" cargo +nightly build --target=wasm32-unknown-unknown --release -Z build-std=std,panic_abort",
     "optimise-and-copy-computer": "wasm-opt -O3 --enable-bulk-memory-opt -o src/computer.wasm computer/target/wasm32-unknown-unknown/release/computer.wasm",
     "dev": "vite",
     "build": "vite build && vite build --mode playground",
