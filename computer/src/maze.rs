@@ -37,18 +37,10 @@ pub struct Maze {
     /// If the user progresses forwards, then new entries are pushed to the end.
     path: Vec<(usize, usize)>,
 }
-use thiserror::Error;
-
-#[derive(Error, Debug)]
-pub enum MazeNewError {
-    #[error("inputs exceed index")]
-    Large,
-}
-
 impl Maze {
-    pub fn new(width: usize, height: usize) -> Result<Self, MazeNewError> {
+    pub fn new(width: usize, height: usize) -> Option<Self> {
         if width == 0 || height == 0 {
-            return Ok(Self {
+            return Some(Self {
                 width: 0,
                 height: 0,
                 walls: vec![],
@@ -56,12 +48,11 @@ impl Maze {
             });
         }
         let wall_size = usize::checked_add(
-            usize::checked_mul(width, height - 1).ok_or(MazeNewError::Large)?,
-            usize::checked_mul(width - 1, height).ok_or(MazeNewError::Large)?,
-        )
-        .ok_or(MazeNewError::Large)?;
+            usize::checked_mul(width, height - 1)?,
+            usize::checked_mul(width - 1, height)?,
+        )?;
 
-        Ok(Self {
+        Some(Self {
             width,
             height,
             walls: vec![true; wall_size],
