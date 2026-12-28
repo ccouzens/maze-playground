@@ -1,3 +1,4 @@
+use alloc::vec;
 use rand::RngExt;
 
 use super::Maze;

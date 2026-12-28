@@ -1,3 +1,5 @@
+use alloc::{string::String, vec, vec::Vec};
+
 pub mod printers;
 use printers::{BitmapRenderer, BlockPrinter, BoxDrawingPrinter};
 
@@ -225,7 +227,7 @@ impl Maze {
     }
 
     pub fn move_to_cell(&mut self, new_x: usize, new_y: usize) -> bool {
-        use std::cmp::Ordering::*;
+        use core::cmp::Ordering::*;
         if let Some(&(x, y)) = self.path.last() {
             let (direction, mut steps) = match (
                 x.abs_diff(new_x).cmp(&y.abs_diff(new_y)),

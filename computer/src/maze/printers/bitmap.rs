@@ -1,3 +1,5 @@
+use alloc::vec::Vec;
+
 use super::Maze;
 
 const WALL: [u8; 4] = [0, 0, 0, 255];

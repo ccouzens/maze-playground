@@ -6,8 +6,8 @@ pub struct BlockPrinter<'a> {
     pub maze: &'a Maze,
 }
 
-impl std::fmt::Display for BlockPrinter<'_> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Display for BlockPrinter<'_> {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         for y in 0..self.maze.height * 2 + 1 {
             for x in 0..self.maze.width * 2 + 1 {
                 match (x % 2 == 0, y % 2 == 0) {
@@ -51,8 +51,8 @@ pub struct BoxDrawingPrinter<'a> {
     pub maze: &'a Maze,
 }
 
-impl std::fmt::Display for BoxDrawingPrinter<'_> {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl core::fmt::Display for BoxDrawingPrinter<'_> {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         for y in 0..self.maze.height * 2 + 1 {
             let effective_y = y / 2;
             for x in 0..self.maze.width * 2 + 1 {
