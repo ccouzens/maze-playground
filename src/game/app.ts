@@ -1,10 +1,5 @@
 import computerFile from "../computer.wasm?url";
-import {
-  type Maze,
-  initializeComputer,
-  rustStringToJS,
-  type Computer,
-} from "../computer.ts";
+import { type Maze, initializeComputer, rustStringToJS } from "../computer.ts";
 
 interface WindowType {
   addEventListener: Window["addEventListener"];
@@ -23,90 +18,106 @@ interface WindowType {
   };
 }
 
-interface App {
-  winDialog: HTMLDialogElement;
-  wallsSvgPath: SVGPathElement;
-  routeSvgPath: SVGPathElement;
-  mazeSvg: SVGGraphicsElement;
-  optionsForm: HTMLFormElement;
-  mazeSizeInput: HTMLInputElement;
-  root: HTMLElement;
-  algorithmRadioGroup: RadioNodeList;
-  computer: Computer;
-  maze: Maze | null;
-  window: WindowType;
-}
+export async function initialiseApp(window: WindowType) {
+  const computer = await initializeComputer(computerFile);
+  const mazeSvg = window.document.querySelector<SVGGraphicsElement>("#maze")!;
+  const optionsForm = window.document.querySelector<HTMLFormElement>(
+    "#optionsDialog form",
+  )!;
+  const winDialog =
+    window.document.querySelector<HTMLDialogElement>("#winDialog")!;
+  const wallsSvgPath = mazeSvg.querySelector<SVGPathElement>("#walls")!;
+  const routeSvgPath = mazeSvg.querySelector<SVGPathElement>("#route")!;
+  const mazeSizeInput = optionsForm.elements.namedItem(
+    "size",
+  ) as HTMLInputElement;
+  const algorithmRadioGroup = optionsForm.elements.namedItem(
+    "algorithm",
+  ) as RadioNodeList;
+  const root = window.document.querySelector("html")!;
 
-function newMaze(app: App): void {
-  if (app.maze !== null) {
-    app.computer.free_maze(app.maze);
-    app.maze = null;
+  let maze: Maze | null = null;
+
+  function renderAfterMove(): void {
+    if (maze !== null) {
+      routeSvgPath.setAttribute(
+        "d",
+        rustStringToJS(computer, computer.maze_path_svg_path(maze)),
+      );
+
+      const won = computer.maze_is_solved(maze);
+      if (won) {
+        winDialog.showModal();
+      }
+      root.classList.toggle("win", won);
+    }
   }
 
-  const size = app.mazeSizeInput.valueAsNumber;
-  const algorithm = app.algorithmRadioGroup.value;
+  function newMaze(): void {
+    if (maze !== null) {
+      computer.free_maze(maze);
+      maze = null;
+    }
 
-  switch (algorithm) {
-    case "binary tree":
-      app.maze = app.computer.new_maze_binary_tree(size, size);
-      break;
-    case "sidewinder":
-      app.maze = app.computer.new_maze_sidewinder(size, size);
-      break;
-    case "aldous broder":
-      app.maze = app.computer.new_maze_aldous_broder(size, size);
-      break;
-    case "wilson's":
-      app.maze = app.computer.new_maze_wilsons(size, size);
-      break;
-    default:
+    const size = mazeSizeInput.valueAsNumber;
+    const algorithm = algorithmRadioGroup.value;
+
+    switch (algorithm) {
+      case "binary tree":
+        maze = computer.new_maze_binary_tree(size, size);
+        break;
+      case "sidewinder":
+        maze = computer.new_maze_sidewinder(size, size);
+        break;
+      case "aldous broder":
+        maze = computer.new_maze_aldous_broder(size, size);
+        break;
+      case "wilson's":
+        maze = computer.new_maze_wilsons(size, size);
+        break;
+      default:
+        return;
+    }
+    wallsSvgPath.setAttribute(
+      "d",
+      rustStringToJS(computer, computer.maze_walls_svg_path(maze)),
+    );
+    mazeSvg.setAttribute(
+      "viewBox",
+      `-0.125 -0.125 ${computer.maze_width(maze) + 0.25} ${computer.maze_height(maze) + 0.25}`,
+    );
+    root.dataset["animation"] = `${Math.floor(Math.random() * 2) + 1}`;
+    renderAfterMove();
+  }
+
+  function move(x: number, y: number): void {
+    const m = mazeSvg.getScreenCTM()?.inverse();
+    if (maze == null || m === undefined) {
       return;
+    }
+    const mazeX = Math.floor(m.a * x + m.c * y + m.e);
+    const mazeY = Math.floor(m.b * x + m.d * y + m.f);
+    computer.maze_move_to(maze, Math.max(mazeX, 0), Math.max(mazeY, 0));
+    renderAfterMove();
   }
-  app.wallsSvgPath.setAttribute(
-    "d",
-    rustStringToJS(app.computer, app.computer.maze_walls_svg_path(app.maze)),
-  );
-  app.mazeSvg.setAttribute(
-    "viewBox",
-    `-0.125 -0.125 ${app.computer.maze_width(app.maze) + 0.25} ${app.computer.maze_height(app.maze) + 0.25}`,
-  );
-  app.root.dataset["animation"] = `${Math.floor(Math.random() * 2) + 1}`;
-  renderAfterMove(app);
-}
 
-function clickHandlerFactory(
-  app: App,
-): (ev: HTMLElementEventMap["click"]) => void {
-  return function clickHandler(ev) {
+  function clickHandler(ev: HTMLElementEventMap["click"]): void {
     if (ev.target instanceof HTMLButtonElement) {
       const value = ev.target.value;
       if (value === "new") {
-        newMaze(app);
+        newMaze();
       } else if (value === "share") {
-        app.window.navigator.share({
-          url: app.window.location.href,
+        window.navigator.share({
+          url: window.location.href,
           title: "Maze puzzle",
         });
       }
-    } else if (ev.target instanceof Node && app.mazeSvg.contains(ev.target)) {
-      move(app, ev.x, ev.y);
+    } else if (ev.target instanceof Node && mazeSvg.contains(ev.target)) {
+      move(ev.x, ev.y);
     }
-  };
-}
-
-function move(app: App, x: number, y: number) {
-  const m = app.mazeSvg.getScreenCTM()?.inverse();
-  if (app.maze == null || m === undefined) {
-    return;
   }
-  const mazeX = Math.floor(m.a * x + m.c * y + m.e);
-  const mazeY = Math.floor(m.b * x + m.d * y + m.f);
-  app.computer.maze_move_to(app.maze, Math.max(mazeX, 0), Math.max(mazeY, 0));
-  renderAfterMove(app);
-}
 
-function pointerMoveHandlerFactory(app: App): (ev: PointerEvent) => void {
-  return function pointerMoveHandler(ev) {
+  function pointerMoveHandler(ev: PointerEvent): void {
     if (
       ev instanceof PointerEvent &&
       ev.pointerType === "mouse" &&
@@ -114,13 +125,11 @@ function pointerMoveHandlerFactory(app: App): (ev: PointerEvent) => void {
     ) {
       return;
     }
-    move(app, ev.x, ev.y);
-  };
-}
+    move(ev.x, ev.y);
+  }
 
-function keyDownHanderFactory(app: App): (ev: KeyboardEvent) => void {
-  return function keyDownHandler(ev) {
-    if (app.maze === null) {
+  function keyDownHandler(ev: KeyboardEvent): void {
+    if (maze === null) {
       return;
     }
     if (ev.target instanceof Element && ev.target.closest("dialog") !== null) {
@@ -141,70 +150,17 @@ function keyDownHanderFactory(app: App): (ev: KeyboardEvent) => void {
       return;
     }
 
-    if (app.computer.maze_move_direction(app.maze, direction)) {
-      renderAfterMove(app);
+    if (computer.maze_move_direction(maze, direction)) {
+      renderAfterMove();
     }
-  };
-}
-
-function renderAfterMove(app: App) {
-  if (app.maze !== null) {
-    app.routeSvgPath.setAttribute(
-      "d",
-      rustStringToJS(app.computer, app.computer.maze_path_svg_path(app.maze)),
-    );
-
-    const won = app.computer.maze_is_solved(app.maze);
-    if (won) {
-      app.winDialog.showModal();
-    }
-    app.root.classList.toggle("win", won);
   }
-}
 
-function lookupElements(
-  window: WindowType,
-): Omit<App, "computer" | "maze" | "window"> {
-  const mazeSvg = window.document.querySelector<SVGGraphicsElement>("#maze")!;
-  const optionsForm = window.document.querySelector<HTMLFormElement>(
-    "#optionsDialog form",
-  )!;
-  return {
-    winDialog: window.document.querySelector<HTMLDialogElement>("#winDialog")!,
-    wallsSvgPath: mazeSvg.querySelector<SVGPathElement>("#walls")!,
-    routeSvgPath: mazeSvg.querySelector<SVGPathElement>("#route")!,
-    mazeSizeInput: optionsForm.elements.namedItem("size") as HTMLInputElement,
-    optionsForm,
-    algorithmRadioGroup: optionsForm.elements.namedItem(
-      "algorithm",
-    ) as RadioNodeList,
-    mazeSvg,
-    root: window.document.querySelector("html")!,
-  };
-}
+  window.document.body.addEventListener("click", clickHandler);
+  optionsForm.addEventListener("input", newMaze);
+  mazeSvg.addEventListener("pointermove", pointerMoveHandler);
+  window.addEventListener("keydown", keyDownHandler);
 
-export async function initialiseApp(window: WindowType) {
-  const [computer, partialApp] = await Promise.all([
-    initializeComputer(computerFile),
-    lookupElements(window),
-  ]);
-  const app: App = {
-    ...partialApp,
-    computer,
-    maze: null,
-    window,
-  };
-  const clickHandler = clickHandlerFactory(app);
-  const optionsInputHandler = () => newMaze(app);
-  const pointerMoveHandler = pointerMoveHandlerFactory(app);
-  const keyDownHandler = keyDownHanderFactory(app);
+  root.classList.toggle("supports-share", "share" in window.navigator);
 
-  app.window.document.body.addEventListener("click", clickHandler);
-  app.optionsForm.addEventListener("input", optionsInputHandler);
-  app.mazeSvg.addEventListener("pointermove", pointerMoveHandler);
-  app.window.addEventListener("keydown", keyDownHandler);
-
-  app.root.classList.toggle("supports-share", "share" in window.navigator);
-
-  newMaze(app);
+  newMaze();
 }
