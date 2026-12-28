@@ -13,7 +13,7 @@ rand = { version = "0.10.4", default-features = false }
 rand_core = "0.10.1"
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-lol_alloc = "0.4.1"
+dlmalloc = { version = "0.2.14", features = ["global"] }
 
 [profile.release]
 lto = true
