@@ -3,6 +3,11 @@ use maze::Maze;
 #[cfg(feature = "playground")]
 use maze::printers::BitmapRenderer;
 
+#[cfg(target_arch = "wasm32")]
+#[global_allocator]
+static ALLOCATOR: lol_alloc::AssumeSingleThreaded<lol_alloc::FreeListAllocator> =
+    unsafe { lol_alloc::AssumeSingleThreaded::new(lol_alloc::FreeListAllocator::new()) };
+
 #[link(wasm_import_module = "random")]
 unsafe extern "C" {
     fn fill_bytes(offset: *mut u8, length: usize);
