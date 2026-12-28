@@ -7,6 +7,19 @@ export default defineConfig(({ mode }) => {
 
   return {
     base: "",
+    plugins: [
+      {
+        name: "minify-html",
+        transformIndexHtml: {
+          order: "post",
+          handler: (html) =>
+            html
+              .replace(/>\s+</g, "><")
+              .replace(/\s{2,}/g, " ")
+              .trim(),
+        },
+      },
+    ],
     build: {
       sourcemap: true,
       assetsInlineLimit: 0,
