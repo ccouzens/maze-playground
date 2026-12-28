@@ -91,29 +91,29 @@ pub unsafe extern "C" fn free_maze(maze: &mut Maze) {
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn maze_walls_svg_path(maze: &Maze) -> &'static String {
+pub unsafe extern "C" fn maze_walls_svg_path(maze: &Maze) -> &'static Vec<u8> {
     let path = maze.walls_to_svg_path();
     Box::leak(Box::new(path))
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn maze_path_svg_path(maze: &Maze) -> &'static String {
+pub unsafe extern "C" fn maze_path_svg_path(maze: &Maze) -> &'static Vec<u8> {
     let path = maze.path_to_svg_path();
     Box::leak(Box::new(path))
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn string_ptr(string: &String) -> *const u8 {
+pub unsafe extern "C" fn string_ptr(string: &Vec<u8>) -> *const u8 {
     string.as_ptr()
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn string_length(string: &String) -> usize {
+pub unsafe extern "C" fn string_length(string: &Vec<u8>) -> usize {
     string.len()
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn free_string(string: &mut String) {
+pub unsafe extern "C" fn free_string(string: &mut Vec<u8>) {
     drop(unsafe { Box::from_raw(string) })
 }
 
