@@ -631,12 +631,13 @@ backend = "npm:prettier"
 specifiers = ["latest"]
 
 [[tools.rust]]
-version = "stable"
+version = "nightly"
 backend = "core:rust"
-specifiers = ["latest"]
+specifiers = ["nightly"]
 
 [tools.rust.options]
 targets = "wasm32-unknown-unknown"
+components = "rust-src"
 
 [[tools.rust-analyzer]]
 version = "2026-11-09"
