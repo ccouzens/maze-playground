@@ -14,4 +14,7 @@ rand_core = "0.10.1"
 thiserror = "2.0.21"
 
 [profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
 strip = true
