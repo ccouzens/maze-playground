@@ -1,17 +1,23 @@
-import { dirname, resolve } from "node:path";
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 
-export default defineConfig({
-  base: "",
-  build: {
-    sourcemap: true,
-    assetsInlineLimit: 0,
-    rolldownOptions: {
-      input: {
-        main: resolve(import.meta.dirname, "index.html"),
-        nested: resolve(import.meta.dirname, "rendering-playground.html"),
+export default defineConfig(({ mode }) => {
+  const isPlayground = mode === "playground";
+  const isFirstBuildTarget = !isPlayground;
+
+  return {
+    base: "",
+    build: {
+      sourcemap: true,
+      assetsInlineLimit: 0,
+      emptyOutDir: isFirstBuildTarget,
+      copyPublicDir: isFirstBuildTarget,
+      rolldownOptions: {
+        input: isPlayground
+          ? resolve(import.meta.dirname, "rendering-playground.html")
+          : resolve(import.meta.dirname, "index.html"),
       },
+      target: ["chrome159", "firefox162", "safari27.3"],
     },
-    target: ['chrome157', 'firefox160', 'safari27.2']
-  },
+  };
 });

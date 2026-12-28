@@ -3,7 +3,7 @@
     "compile-computer": "cd computer; cargo build --target=wasm32-unknown-unknown --release",
     "optimise-and-copy-computer": "wasm-opt -O3 --enable-bulk-memory-opt -o src/computer.wasm computer/target/wasm32-unknown-unknown/release/computer.wasm",
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build --mode playground",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "format:superhtml": "superhtml fmt *.html",
