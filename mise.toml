@@ -4,7 +4,7 @@ node = "latest"
 "npm:typescript" = "latest"
 prettier = "latest"
 pnpm = "latest"
-rust = { version = "nightly", targets = ["wasm32-unknown-unknown"], components = ["rust-src"] }
+rust = { version = "nightly", targets = ["wasm32-unknown-unknown"], components = ["rust-src", "clippy"] }
 rust-analyzer = "latest"
 superhtml = "latest"
 tombi = "latest"

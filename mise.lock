@@ -637,7 +637,7 @@ specifiers = ["nightly"]
 
 [tools.rust.options]
 targets = "wasm32-unknown-unknown"
-components = "rust-src"
+components = "rust-src,clippy"
 
 [[tools.rust-analyzer]]
 version = "2026-11-09"
