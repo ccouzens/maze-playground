@@ -19,7 +19,7 @@ interface WindowType {
 }
 
 export async function initialiseApp(window: WindowType) {
-  const computer = await initializeComputer(computerFile);
+  const computerPromise = initializeComputer(computerFile);
   const mazeSvg = window.document.querySelector<SVGGraphicsElement>("#maze")!;
   const optionsForm = window.document.querySelector<HTMLFormElement>(
     "#optionsDialog form",
@@ -35,6 +35,7 @@ export async function initialiseApp(window: WindowType) {
     "algorithm",
   ) as RadioNodeList;
   const root = window.document.querySelector("html")!;
+  const computer = await computerPromise;
 
   let maze: Maze | null = null;
 
