@@ -75,8 +75,8 @@ impl Maze {
     /// Create an SVG path representing the walls of this maze in cell coordinates,
     /// with `(0, 0)` at the top left and `(width, height)` at the bottom right.
     /// https://developer.mozilla.org/en-US/docs/Web/SVG/Attribute/d#path_commands
-    pub fn walls_to_svg_path(&self) -> String {
-        let mut output = String::new();
+    pub fn walls_to_svg_path(&self) -> Vec<u8> {
+        let mut output = Vec::new();
 
         // vertical walls
         for x in 0..=self.width {
@@ -89,11 +89,11 @@ impl Maze {
                 }
 
                 if y1 != y {
-                    output.push('M');
+                    output.push(b'M');
                     push_usize(&mut output, x);
-                    output.push(' ');
+                    output.push(b' ');
                     push_usize(&mut output, y1);
-                    output.push('V');
+                    output.push(b'V');
                     push_usize(&mut output, y);
                 }
 
@@ -112,11 +112,11 @@ impl Maze {
                 }
 
                 if x1 != x {
-                    output.push('M');
+                    output.push(b'M');
                     push_usize(&mut output, x1);
-                    output.push(' ');
+                    output.push(b' ');
                     push_usize(&mut output, y);
-                    output.push('H');
+                    output.push(b'H');
                     push_usize(&mut output, x);
                 }
 
@@ -127,12 +127,12 @@ impl Maze {
         output
     }
 
-    pub fn path_to_svg_path(&self) -> String {
+    pub fn path_to_svg_path(&self) -> Vec<u8> {
         if self.width == 0 || self.height == 0 {
-            return String::new();
+            return Vec::new();
         }
 
-        let mut output = String::from("M0 ");
+        let mut output = b"M0 ".to_vec();
         push_half(&mut output, self.height - 1);
 
         // `None` represents the virtual entry point immediately left of `(0, height - 1)`.
@@ -151,10 +151,10 @@ impl Maze {
 
             if is_corner {
                 if prev.is_none_or(|p| p.0 != cell.0) {
-                    output.push('H');
+                    output.push(b'H');
                     push_half(&mut output, cell.0);
                 } else {
-                    output.push('V');
+                    output.push(b'V');
                     push_half(&mut output, cell.1);
                 }
                 prev = Some(cell);
@@ -162,7 +162,7 @@ impl Maze {
         }
 
         if self.path.last().copied() == Some((self.width - 1, 0)) {
-            output.push('H');
+            output.push(b'H');
             push_usize(&mut output, self.width);
         }
 
@@ -342,7 +342,7 @@ impl Maze {
     }
 }
 
-fn push_usize(output: &mut String, mut value: usize) {
+fn push_usize(output: &mut Vec<u8>, mut value: usize) {
     const MAX_DIGITS: usize = usize::MAX.ilog10() as usize + 1;
     let mut buf = [0u8; MAX_DIGITS];
     let mut start = buf.len();
@@ -355,13 +355,13 @@ fn push_usize(output: &mut String, mut value: usize) {
         }
     }
     for &byte in &buf[start..] {
-        output.push(byte as char);
+        output.push(byte);
     }
 }
 
-fn push_half(output: &mut String, whole: usize) {
+fn push_half(output: &mut Vec<u8>, whole: usize) {
     push_usize(output, whole);
-    output.push_str(".5");
+    output.extend_from_slice(b".5");
 }
 
 #[cfg(test)]
@@ -397,23 +397,23 @@ mod test {
         let maze = horizontal_zig();
         assert_eq!(
             maze.walls_to_svg_path(),
-            "M0 0V1M1 1V2M2 0V1M3 1V2M0 0H3M0 2H3"
+            b"M0 0V1M1 1V2M2 0V1M3 1V2M0 0H3M0 2H3"
         );
     }
 
     #[test]
     fn test_path_to_svg_path_start_and_solved() {
         let mut maze = horizontal_zig();
-        assert_eq!(maze.path_to_svg_path(), "M0 1.5H0.5");
+        assert_eq!(maze.path_to_svg_path(), b"M0 1.5H0.5");
 
         assert!(maze.move_to_cell(0, 0));
         assert!(maze.move_to_cell(1, 0));
-        assert_eq!(maze.path_to_svg_path(), "M0 1.5H0.5V0.5H1.5");
+        assert_eq!(maze.path_to_svg_path(), b"M0 1.5H0.5V0.5H1.5");
 
         assert!(maze.move_to_cell(1, 1));
         assert!(maze.move_to_cell(2, 1));
         assert!(maze.move_to_cell(2, 0));
-        assert_eq!(maze.path_to_svg_path(), "M0 1.5H0.5V0.5H1.5V1.5H2.5V0.5H3");
+        assert_eq!(maze.path_to_svg_path(), b"M0 1.5H0.5V0.5H1.5V1.5H2.5V0.5H3");
     }
 
     #[test]
@@ -421,6 +421,6 @@ mod test {
         let mut maze = Maze::new(3, 2).unwrap();
         maze.connect_pair(0, 1, 1, 1);
         assert!(maze.move_to_cell(1, 1));
-        assert_eq!(maze.path_to_svg_path(), "M0 1.5H1.5");
+        assert_eq!(maze.path_to_svg_path(), b"M0 1.5H1.5");
     }
 }
