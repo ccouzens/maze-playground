@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
           ? resolve(import.meta.dirname, "rendering-playground.html")
           : resolve(import.meta.dirname, "index.html"),
       },
-      target: ["chrome157", "firefox160", "safari27.2"],
+      target: ["chrome159", "firefox162", "safari27.3"],
     },
   };
 });
