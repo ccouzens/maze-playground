@@ -4,9 +4,27 @@ use maze::Maze;
 use maze::printers::BitmapRenderer;
 
 #[cfg(target_arch = "wasm32")]
-#[global_allocator]
-static ALLOCATOR: lol_alloc::AssumeSingleThreaded<lol_alloc::FreeListAllocator> =
-    unsafe { lol_alloc::AssumeSingleThreaded::new(lol_alloc::FreeListAllocator::new()) };
+mod allocator {
+    use core::alloc::{GlobalAlloc, Layout};
+    use lol_alloc::{AssumeSingleThreaded, FreeListAllocator};
+
+    struct NonInliningDealloc(AssumeSingleThreaded<FreeListAllocator>);
+
+    #[global_allocator]
+    static ALLOCATOR: NonInliningDealloc =
+        NonInliningDealloc(unsafe { AssumeSingleThreaded::new(FreeListAllocator::new()) });
+
+    unsafe impl GlobalAlloc for NonInliningDealloc {
+        unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
+            unsafe { self.0.alloc(layout) }
+        }
+
+        #[inline(never)]
+        unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
+            unsafe { self.0.dealloc(ptr, layout) }
+        }
+    }
+}
 
 #[link(wasm_import_module = "random")]
 unsafe extern "C" {
