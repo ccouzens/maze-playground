@@ -631,13 +631,13 @@ backend = "npm:prettier"
 specifiers = ["latest"]
 
 [[tools.rust]]
-version = "nightly"
+version = "nightly-2026-12-28"
 backend = "core:rust"
 specifiers = ["nightly"]
 
 [tools.rust.options]
+components = "clippy,rust-src"
 targets = "wasm32-unknown-unknown"
-components = "rust-src,clippy"
 
 [[tools.rust-analyzer]]
 version = "2026-11-09"
