@@ -1,4 +1,3 @@
-import computerFile from "./computer.wasm?url";
 declare const tag: unique symbol;
 export type Maze = number & { readonly [tag]: "MAZE" };
 type RustString = number & { readonly [tag]: "RUST_STRING" };
@@ -34,9 +33,9 @@ export interface Computer {
   free_bitmap_renderer: (bitmapRenderer: BitmapRenderer) => void;
 }
 
-export async function initializeComputer(): Promise<Computer> {
+export async function initializeComputer(wasmFile: string): Promise<Computer> {
   let computer: Computer;
-  const wasm = await WebAssembly.instantiateStreaming(fetch(computerFile), {
+  const wasm = await WebAssembly.instantiateStreaming(fetch(wasmFile), {
     random: {
       fill_bytes(offset: number, length: number) {
         const bytes = new Uint8Array(computer.memory.buffer, offset, length);

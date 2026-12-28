@@ -2,6 +2,8 @@
   "scripts": {
     "compile-computer": "cd computer; RUSTFLAGS=\"-Zunstable-options -Cpanic=immediate-abort\" cargo +nightly build --target=wasm32-unknown-unknown --release -Z build-std=std,panic_abort",
     "optimise-and-copy-computer": "wasm-opt -O3 --enable-bulk-memory-opt -o src/computer.wasm computer/target/wasm32-unknown-unknown/release/computer.wasm",
+    "compile-computer-playground": "cd computer; RUSTFLAGS=\"-Zunstable-options -Cpanic=immediate-abort\" cargo +nightly build --features playground --target-dir target-playground --target=wasm32-unknown-unknown --release -Z build-std=std,panic_abort",
+    "optimise-and-copy-computer-playground": "wasm-opt -O3 --enable-bulk-memory-opt -o src/computer-playground.wasm computer/target-playground/wasm32-unknown-unknown/release/computer.wasm",
     "dev": "vite",
     "build": "vite build && vite build --mode playground",
     "preview": "vite preview",

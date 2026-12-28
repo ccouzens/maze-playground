@@ -19,13 +19,37 @@
       ],
       "outputs": ["src/computer.wasm"]
     },
+    "compile-computer-playground": {
+      "env": ["RUSTUP_HOME", "CARGO_HOME"],
+      "inputs": [
+        "computer/Cargo.lock",
+        "computer/Cargo.toml",
+        "computer/src/**/*.rs"
+      ],
+      "outputs": [
+        "computer/target-playground/wasm32-unknown-unknown/release/computer.wasm"
+      ]
+    },
+    "optimise-and-copy-computer-playground": {
+      "dependsOn": ["compile-computer-playground"],
+      "inputs": [
+        "computer/target-playground/wasm32-unknown-unknown/release/computer.wasm"
+      ],
+      "outputs": ["src/computer-playground.wasm"]
+    },
     "dev": {
       "persistent": true,
       "cache": false,
-      "dependsOn": ["optimise-and-copy-computer"]
+      "dependsOn": [
+        "optimise-and-copy-computer",
+        "optimise-and-copy-computer-playground"
+      ]
     },
     "build": {
-      "dependsOn": ["optimise-and-copy-computer"]
+      "dependsOn": [
+        "optimise-and-copy-computer",
+        "optimise-and-copy-computer-playground"
+      ]
     },
     "preview": {
       "dependsOn": ["build"],

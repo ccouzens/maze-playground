@@ -1,6 +1,8 @@
 gha-creds-*.json
 /node_modules/
 /computer/target/
+/computer/target-playground/
 /src/computer.wasm
+/src/computer-playground.wasm
 /dist
 /.turbo

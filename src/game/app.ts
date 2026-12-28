@@ -1,3 +1,4 @@
+import computerFile from "../computer.wasm?url";
 import {
   type Maze,
   initializeComputer,
@@ -184,7 +185,7 @@ function lookupElements(
 
 export async function initialiseApp(window: WindowType) {
   const [computer, partialApp] = await Promise.all([
-    initializeComputer(),
+    initializeComputer(computerFile),
     lookupElements(window),
   ]);
   const app: App = {
