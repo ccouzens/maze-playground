@@ -5,7 +5,7 @@
     {
       "purpose": "monochrome",
       "src": "./icon-monochrome.svg",
-      "type": "image/svg",
+      "type": "image/svg+xml",
       "sizes": "any"
     },
     {
@@ -15,14 +15,14 @@
     },
     {
       "src": "./icon.svg",
-      "type": "image/svg",
+      "type": "image/svg+xml",
       "sizes": "any"
     }
   ],
-  "start_url": "https://storage.googleapis.com/maze-playground/game.html",
+  "start_url": "./game.html",
   "display": "standalone",
   "display_override": ["cover-display-cutout", "standalone"],
   "categories": ["games"],
   "description": "Maze puzzles for your amusement",
-  "scope": "https://storage.googleapis.com/maze-playground/"
+  "scope": "./"
 }

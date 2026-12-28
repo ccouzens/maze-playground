@@ -53,15 +53,21 @@ export async function putMazeOnPage() {
       const bitmap = await measureAsync(["image bitmap"], () =>
         imageBitmap(computer, maze),
       );
-      const props = {
-        computer,
-        maze,
-        imageBitmapFactory() {
-          return createImageBitmap(bitmap);
-        },
-      };
-      for (const [name, renderer] of renderers) {
-        measureAsync(["render timing", name], () => renderer(props));
+      try {
+        const props = {
+          computer,
+          maze,
+          imageBitmapFactory() {
+            return createImageBitmap(bitmap);
+          },
+        };
+        await Promise.all(
+          renderers.map(([name, renderer]) =>
+            measureAsync(["render timing", name], () => renderer(props)),
+          ),
+        );
+      } finally {
+        bitmap.close();
       }
     } finally {
       computer.free_maze(maze);
