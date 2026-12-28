@@ -361,7 +361,8 @@ fn push_usize(output: &mut Vec<u8>, mut value: usize) {
 
 fn push_half(output: &mut Vec<u8>, whole: usize) {
     push_usize(output, whole);
-    output.extend_from_slice(b".5");
+    output.push(b'.');
+    output.push(b'5');
 }
 
 #[cfg(test)]
