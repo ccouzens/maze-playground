@@ -32,9 +32,6 @@ export default defineConfig(({ mode }) => {
           : resolve(import.meta.dirname, "index.html"),
       },
       target: ["chrome159", "firefox162", "safari27.3"],
-      // Safari 27.3 shipped unprefixed user-select; omit it here until
-      // Lightning CSS updates its compat table so -webkit-user-select isn't emitted.
-      cssTarget: ["chrome159", "firefox162"],
     },
   };
 });
