@@ -96,6 +96,7 @@ export const webGPU: InitRenderer = async function initWebGPU() {
 
     const commandBuffer = encoder.finish();
     device.queue.submit([commandBuffer]);
+    uniformBuffer.destroy();
     canvas.classList.add("canvas-ready");
     return Promise.resolve();
   };

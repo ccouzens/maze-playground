@@ -2,12 +2,34 @@ name: Build and Deploy to Google Cloud Storage
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
-env:
-  GCP_TOKEN: ${{ secrets.GCP_TOKEN }}
 jobs:
+  check:
+    name: Test and typecheck
+    runs-on: ubuntu-latest
+    permissions:
+      contents: "read"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+      - name: Install dependencies
+        run: pnpm install
+      - name: Rust tests
+        working-directory: computer
+        run: cargo test
+      - name: Rust clippy
+        working-directory: computer
+        run: cargo clippy --all-targets
+      - name: TypeScript typecheck
+        run: pnpm run typecheck
+
   build-deploy:
     name: Build and deploy
+    needs: check
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: "read"
