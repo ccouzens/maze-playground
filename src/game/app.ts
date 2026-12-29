@@ -115,10 +115,10 @@ export async function initialiseApp(window: WindowType) {
             url: window.location.href,
             title: "Maze puzzle",
           })
-          .catch(() => {})
           .finally(() => {
             sharing = false;
-          });
+          })
+          .catch(() => {});
       }
     } else if (ev.target instanceof Node && mazeSvg.contains(ev.target)) {
       move(ev.x, ev.y);
