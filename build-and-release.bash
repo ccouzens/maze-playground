@@ -4,63 +4,63 @@ turbo build
 
 VERSION="$(git rev-parse HEAD)"
 
-cp dist/index.html "dist/game-${VERSION}.html"
-cp dist/index.html "dist/game.html"
-cp dist/rendering-playground.html "dist/rendering-playground-${VERSION}.html"
-
-ls -- dist
-
 node build_and_release/compress.mts
+
+cp dist-upload/index.html "dist-upload/game-${VERSION}.html"
+cp dist-upload/index.html "dist-upload/game.html"
+cp dist-upload/rendering-playground.html "dist-upload/rendering-playground-${VERSION}.html"
+
+ls -- dist-upload
 
 gcloud storage cp \
   --content-type="text/plain" \
   --content-encoding="br" \
-  dist/assets/*.glsl \
-  dist/assets/*.wgsl \
+  dist-upload/assets/*.glsl \
+  dist-upload/assets/*.wgsl \
   gs://maze-playground/assets/
 
 gcloud storage cp \
   --content-type="application/json" \
   --content-encoding="br" \
-  dist/assets/*.js.map \
+  dist-upload/assets/*.js.map \
   gs://maze-playground/assets/
 
 gcloud storage cp \
   --content-type="application/wasm" \
   --content-encoding="br" \
-  dist/assets/*.wasm \
+  dist-upload/assets/*.wasm \
   gs://maze-playground/assets/
 
 gcloud storage cp \
   --content-type="text/javascript" \
   --content-encoding="br" \
-  dist/assets/*.js \
+  dist-upload/assets/*.js \
   gs://maze-playground/assets/
 
 gcloud storage cp \
   --content-type="text/css" \
   --content-encoding="br" \
-  dist/assets/*.css \
+  dist-upload/assets/*.css \
   gs://maze-playground/assets/
 
 gcloud storage cp \
   --content-type="application/json" \
   --content-encoding="br" \
-  dist/*.json \
+  dist-upload/*.json \
   gs://maze-playground/
 
 gcloud storage cp \
   --content-type="image/svg+xml" \
   --content-encoding="br" \
-  dist/*.svg \
+  dist-upload/*.svg \
   gs://maze-playground/
 
 gcloud storage cp \
-  dist/*.png \
+  dist-upload/*.png \
   gs://maze-playground/
 
 gcloud storage cp \
   --content-type="text/html" \
   --content-encoding="br" \
-  dist/*.html \
+  dist-upload/*.html \
   gs://maze-playground/
