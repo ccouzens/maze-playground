@@ -10,28 +10,7 @@ cp dist/rendering-playground.html "dist/rendering-playground-${VERSION}.html"
 
 ls -- dist
 
-node -e '
-const fs = require("node:fs");
-const path = require("node:path");
-const zlib = require("node:zlib");
-
-const compressExts = new Set([".html", ".js", ".css", ".wasm", ".json", ".svg", ".glsl", ".wgsl", ".map"]);
-function walk(dir) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      walk(full);
-    } else if (compressExts.has(path.extname(entry.name))) {
-      const input = fs.readFileSync(full);
-      const output = zlib.brotliCompressSync(input, {
-        params: { [zlib.constants.BROTLI_PARAM_QUALITY]: zlib.constants.BROTLI_MAX_QUALITY },
-      });
-      fs.writeFileSync(full, output);
-    }
-  }
-}
-walk("dist");
-'
+node build_and_release/compress.mts
 
 gcloud storage cp \
   --content-type="text/plain" \
