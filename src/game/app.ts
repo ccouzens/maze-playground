@@ -108,12 +108,17 @@ export async function initialiseApp(window: WindowType) {
       if (value === "new") {
         newMaze();
       } else if (value === "share") {
+        const shareButton = ev.target;
+        shareButton.disabled = true;
         window.navigator
           .share({
             url: window.location.href,
             title: "Maze puzzle",
           })
-          .catch(() => {});
+          .catch(() => {})
+          .finally(() => {
+            shareButton.disabled = false;
+          });
       }
     } else if (ev.target instanceof Node && mazeSvg.contains(ev.target)) {
       move(ev.x, ev.y);
