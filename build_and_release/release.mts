@@ -1,5 +1,5 @@
 import { execFile as execFileCb } from "node:child_process";
-import { readdir, readFile } from "node:fs/promises";
+import { appendFile, readdir, readFile } from "node:fs/promises";
 import { extname, join, posix, relative, sep } from "node:path";
 import { promisify } from "node:util";
 import { brotliCompress, constants } from "node:zlib";
@@ -104,3 +104,17 @@ for (const file of files) {
 
 await Promise.all(assetUploads.map((run) => run()));
 await Promise.all(htmlUploads.map((run) => run()));
+
+const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+if (summaryPath) {
+  const baseUrl = `https://storage.googleapis.com/${bucketName}`;
+  await appendFile(
+    summaryPath,
+    [
+      "### Deployed",
+      `- [Game (\`${version.slice(0, 7)}\`)](${baseUrl}/game-${version}.html)`,
+      `- [Rendering playground (\`${version.slice(0, 7)}\`)](${baseUrl}/rendering-playground-${version}.html)`,
+      "",
+    ].join("\n"),
+  );
+}
