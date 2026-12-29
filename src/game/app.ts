@@ -119,14 +119,9 @@ export async function initialiseApp(window: WindowType) {
   });
   optionsForm.addEventListener("input", newMaze);
   mazeSvg.addEventListener("pointermove", (ev) => {
-    if (
-      ev instanceof PointerEvent &&
-      ev.pointerType === "mouse" &&
-      ev.buttons !== 1
-    ) {
-      return;
+    if (ev.pointerType !== "mouse" || ev.buttons === 1) {
+      move(ev.x, ev.y);
     }
-    move(ev.x, ev.y);
   });
   window.addEventListener("keydown", (ev) => {
     if (maze === null) {
