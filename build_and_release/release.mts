@@ -74,11 +74,14 @@ const files = await listFiles(distDir);
 await Promise.all(
   files.flatMap((file) => {
     const ext = extname(file);
-    const contentType = contentTypes[ext];
+    const objectName = relative(distDir, file).split("\\").join(posix.sep);
+    const contentType =
+      objectName === "manifest.json"
+        ? "application/manifest+json"
+        : contentTypes[ext];
     if (!contentType) {
       throw new Error(`Unknown content type for ${file}`);
     }
-    const objectName = relative(distDir, file).split("\\").join(posix.sep);
     const shouldCompress = !skipCompression.has(ext);
     const targets = [objectName];
 
