@@ -75,6 +75,8 @@ const files = await listFiles(distDir);
 const assetUploads: Array<() => Promise<void>> = [];
 const htmlUploads: Array<() => Promise<void>> = [];
 
+const isPreview = process.env.GITHUB_EVENT_NAME === "pull_request";
+
 for (const file of files) {
   const ext = extname(file);
   const objectName = relative(distDir, file).replaceAll(sep, posix.sep);
@@ -85,12 +87,18 @@ for (const file of files) {
     throw new Error(`Unknown content type for ${file}`);
   }
   const shouldCompress = !skipCompression.has(ext);
-  const targets = [objectName];
+  let targets: string[];
 
   if (objectName === "index.html") {
-    targets.push(`game-${version}.html`, "game.html");
+    targets = isPreview
+      ? [`game-${version}.html`]
+      : [objectName, `game-${version}.html`, "game.html"];
   } else if (objectName === "rendering-playground.html") {
-    targets.push(`rendering-playground-${version}.html`);
+    targets = isPreview
+      ? [`rendering-playground-${version}.html`]
+      : [objectName, `rendering-playground-${version}.html`];
+  } else {
+    targets = [objectName];
   }
 
   const dataPromise = readFile(file);
