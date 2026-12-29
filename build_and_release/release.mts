@@ -71,29 +71,36 @@ async function upload(
 
 const files = await listFiles(distDir);
 
-await Promise.all(
-  files.flatMap((file) => {
-    const ext = extname(file);
-    const objectName = relative(distDir, file).split("\\").join(posix.sep);
-    const contentType =
-      objectName === "manifest.json"
-        ? "application/manifest+json"
-        : contentTypes[ext];
-    if (!contentType) {
-      throw new Error(`Unknown content type for ${file}`);
-    }
-    const shouldCompress = !skipCompression.has(ext);
-    const targets = [objectName];
+const assetUploads: Array<() => Promise<void>> = [];
+const htmlUploads: Array<() => Promise<void>> = [];
 
-    if (objectName === "index.html") {
-      targets.push(`game-${version}.html`, "game.html");
-    } else if (objectName === "rendering-playground.html") {
-      targets.push(`rendering-playground-${version}.html`);
-    }
+for (const file of files) {
+  const ext = extname(file);
+  const objectName = relative(distDir, file).split("\\").join(posix.sep);
+  const contentType =
+    objectName === "manifest.json"
+      ? "application/manifest+json"
+      : contentTypes[ext];
+  if (!contentType) {
+    throw new Error(`Unknown content type for ${file}`);
+  }
+  const shouldCompress = !skipCompression.has(ext);
+  const targets = [objectName];
 
-    const dataPromise = readFile(file);
-    return targets.map(async (target) =>
+  if (objectName === "index.html") {
+    targets.push(`game-${version}.html`, "game.html");
+  } else if (objectName === "rendering-playground.html") {
+    targets.push(`rendering-playground-${version}.html`);
+  }
+
+  const dataPromise = readFile(file);
+  const queue = ext === ".html" ? htmlUploads : assetUploads;
+  for (const target of targets) {
+    queue.push(async () =>
       upload(target, await dataPromise, contentType, shouldCompress),
     );
-  }),
-);
+  }
+}
+
+await Promise.all(assetUploads.map((run) => run()));
+await Promise.all(htmlUploads.map((run) => run()));
