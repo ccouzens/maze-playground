@@ -1,6 +1,6 @@
 import { execFile as execFileCb } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
-import { extname, join, posix, relative } from "node:path";
+import { extname, join, posix, relative, sep } from "node:path";
 import { promisify } from "node:util";
 import { brotliCompress, constants } from "node:zlib";
 import { Storage } from "@google-cloud/storage";
@@ -77,7 +77,7 @@ const htmlUploads: Array<() => Promise<void>> = [];
 
 for (const file of files) {
   const ext = extname(file);
-  const objectName = relative(distDir, file).split("\\").join(posix.sep);
+  const objectName = relative(distDir, file).replaceAll(sep, posix.sep);
   const contentType = contentTypes.find(([suffix]) =>
     objectName.endsWith(suffix),
   )?.[1];
