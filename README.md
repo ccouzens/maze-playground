@@ -43,8 +43,7 @@ toolchain from [`mise.toml`](./mise.toml) and [`mise.lock`](./mise.lock),
 including:
 
 - [Node.js](https://nodejs.org/) and [PNPM](https://pnpm.io/)
-- [Rust](https://rustup.rs) nightly (with the `wasm32-unknown-unknown` target,
-  `rust-src` for `-Z build-std=std,panic_abort`, and `clippy`)
+- [Rust](https://rustup.rs) nightly
 - [wasm-opt](https://github.com/WebAssembly/binaryen) (from Binaryen)
 - [Turborepo](https://turborepo.dev/) (`turbo`)
 - [TypeScript](https://www.typescriptlang.org/)
