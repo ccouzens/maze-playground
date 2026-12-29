@@ -20,7 +20,7 @@ const contentTypes: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".glsl": "text/plain",
-  ".wgsl": "text/plain",
+  ".wgsl": "text/wgsl",
   ".map": "application/json",
 };
 
