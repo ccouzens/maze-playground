@@ -11,18 +11,19 @@ const compress = promisify(brotliCompress);
 const bucketName = "maze-playground";
 const distDir = "dist";
 
-const contentTypes: Record<string, string> = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".css": "text/css",
-  ".wasm": "application/wasm",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".glsl": "text/plain",
-  ".wgsl": "text/wgsl",
-  ".map": "application/json",
-};
+const contentTypes: ReadonlyArray<readonly [string, string]> = [
+  ["manifest.json", "application/manifest+json"],
+  [".js.map", "application/json"],
+  [".html", "text/html"],
+  [".js", "text/javascript"],
+  [".css", "text/css"],
+  [".wasm", "application/wasm"],
+  [".json", "application/json"],
+  [".svg", "image/svg+xml"],
+  [".png", "image/png"],
+  [".glsl", "text/plain"],
+  [".wgsl", "text/wgsl"],
+];
 
 const skipCompression = new Set([".png"]);
 
@@ -77,10 +78,9 @@ const htmlUploads: Array<() => Promise<void>> = [];
 for (const file of files) {
   const ext = extname(file);
   const objectName = relative(distDir, file).split("\\").join(posix.sep);
-  const contentType =
-    objectName === "manifest.json"
-      ? "application/manifest+json"
-      : contentTypes[ext];
+  const contentType = contentTypes.find(([suffix]) =>
+    objectName.endsWith(suffix),
+  )?.[1];
   if (!contentType) {
     throw new Error(`Unknown content type for ${file}`);
   }
