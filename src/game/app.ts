@@ -102,7 +102,7 @@ export async function initialiseApp(window: WindowType) {
     renderAfterMove();
   }
 
-  function clickHandler(ev: HTMLElementEventMap["click"]): void {
+  window.document.body.addEventListener("click", (ev) => {
     if (ev.target instanceof HTMLButtonElement) {
       const value = ev.target.value;
       if (value === "new") {
@@ -116,9 +116,9 @@ export async function initialiseApp(window: WindowType) {
     } else if (ev.target instanceof Node && mazeSvg.contains(ev.target)) {
       move(ev.x, ev.y);
     }
-  }
-
-  function pointerMoveHandler(ev: PointerEvent): void {
+  });
+  optionsForm.addEventListener("input", newMaze);
+  mazeSvg.addEventListener("pointermove", (ev) => {
     if (
       ev instanceof PointerEvent &&
       ev.pointerType === "mouse" &&
@@ -127,9 +127,8 @@ export async function initialiseApp(window: WindowType) {
       return;
     }
     move(ev.x, ev.y);
-  }
-
-  function keyDownHandler(ev: KeyboardEvent): void {
+  });
+  window.addEventListener("keydown", (ev) => {
     if (maze === null) {
       return;
     }
@@ -154,12 +153,7 @@ export async function initialiseApp(window: WindowType) {
     if (computer.maze_move_direction(maze, direction)) {
       renderAfterMove();
     }
-  }
-
-  window.document.body.addEventListener("click", clickHandler);
-  optionsForm.addEventListener("input", newMaze);
-  mazeSvg.addEventListener("pointermove", pointerMoveHandler);
-  window.addEventListener("keydown", keyDownHandler);
+  });
 
   root.classList.toggle("supports-share", "share" in window.navigator);
 
