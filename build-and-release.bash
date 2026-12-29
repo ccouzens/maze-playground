@@ -26,32 +26,15 @@ gcloud storage cp \
   gs://maze-playground/assets/
 
 gcloud storage cp \
-  --content-type="application/wasm" \
   --content-encoding="br" \
   dist-upload/assets/*.wasm \
-  gs://maze-playground/assets/
-
-gcloud storage cp \
-  --content-type="text/javascript" \
-  --content-encoding="br" \
   dist-upload/assets/*.js \
-  gs://maze-playground/assets/
-
-gcloud storage cp \
-  --content-type="text/css" \
-  --content-encoding="br" \
   dist-upload/assets/*.css \
   gs://maze-playground/assets/
 
 gcloud storage cp \
-  --content-type="application/json" \
   --content-encoding="br" \
   dist-upload/*.json \
-  gs://maze-playground/
-
-gcloud storage cp \
-  --content-type="image/svg+xml" \
-  --content-encoding="br" \
   dist-upload/*.svg \
   gs://maze-playground/
 
@@ -60,7 +43,6 @@ gcloud storage cp \
   gs://maze-playground/
 
 gcloud storage cp \
-  --content-type="text/html" \
   --content-encoding="br" \
   dist-upload/*.html \
   gs://maze-playground/
