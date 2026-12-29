@@ -119,11 +119,7 @@ export async function initialiseApp(window: WindowType) {
   });
   optionsForm.addEventListener("input", newMaze);
   mazeSvg.addEventListener("pointermove", (ev) => {
-    if (
-      ev instanceof PointerEvent &&
-      ev.pointerType === "mouse" &&
-      ev.buttons !== 1
-    ) {
+    if (ev.pointerType === "mouse" && ev.buttons !== 1) {
       return;
     }
     move(ev.x, ev.y);
