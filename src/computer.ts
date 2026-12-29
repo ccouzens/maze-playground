@@ -1,6 +1,5 @@
 declare const tag: unique symbol;
 export type Maze = number & { readonly [tag]: "MAZE" };
-type RustString = number & { readonly [tag]: "RUST_STRING" };
 type RustVecU8 = number & { readonly [tag]: "RUST_VEC_U8" };
 type BitmapRenderer = number & { readonly [tag]: "BITMAP_RENDERER" };
 
@@ -11,19 +10,16 @@ export interface Computer {
   new_maze_binary_tree: (width: number, height: number) => Maze;
   new_maze_sidewinder: (width: number, height: number) => Maze;
   free_maze: (maze: Maze) => void;
-  string_ptr: (str: RustString) => number;
-  string_length: (str: RustString) => number;
-  free_string: (str: RustString) => void;
-  vec_u8_ptr: (str: RustVecU8) => number;
-  vec_u8_length: (str: RustVecU8) => number;
-  free_vec_u8: (str: RustVecU8) => void;
+  vec_u8_ptr: (vec: RustVecU8) => number;
+  vec_u8_length: (vec: RustVecU8) => number;
+  free_vec_u8: (vec: RustVecU8) => void;
   maze_width: (maze: Maze) => number;
   maze_height: (maze: Maze) => number;
   maze_is_solved: (maze: Maze) => boolean;
   maze_walls_ptr: (maze: Maze) => number;
   maze_walls_length: (maze: Maze) => number;
-  maze_walls_svg_path: (maze: Maze) => RustString;
-  maze_path_svg_path: (maze: Maze) => RustString;
+  maze_walls_svg_path: (maze: Maze) => RustVecU8;
+  maze_path_svg_path: (maze: Maze) => RustVecU8;
   maze_move_to: (maze: Maze, x: number, y: number) => boolean;
   maze_move_direction: (maze: Maze, direction: number) => boolean;
   maze_to_bitmap_renderer: (maze: Maze) => BitmapRenderer;
@@ -47,18 +43,15 @@ export async function initializeComputer(wasmFile: string): Promise<Computer> {
   return computer;
 }
 
-export function rustStringToJS(
-  computer: Computer,
-  rustString: RustString,
-): string {
+export function rustStringToJS(computer: Computer, rustVec: RustVecU8): string {
   try {
-    const ptr = computer.string_ptr(rustString);
-    const length = computer.string_length(rustString);
+    const ptr = computer.vec_u8_ptr(rustVec);
+    const length = computer.vec_u8_length(rustVec);
     const bytes = new Uint8Array(computer.memory.buffer, ptr, length);
     const jsString = new TextDecoder().decode(bytes);
     return jsString;
   } finally {
-    computer.free_string(rustString);
+    computer.free_vec_u8(rustVec);
   }
 }
 

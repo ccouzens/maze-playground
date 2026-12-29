@@ -121,21 +121,6 @@ pub unsafe extern "C" fn maze_path_svg_path(maze: &Maze) -> &'static Vec<u8> {
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn string_ptr(string: &Vec<u8>) -> *const u8 {
-    string.as_ptr()
-}
-
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn string_length(string: &Vec<u8>) -> usize {
-    string.len()
-}
-
-#[unsafe(no_mangle)]
-pub unsafe extern "C" fn free_string(string: &mut Vec<u8>) {
-    drop(unsafe { Box::from_raw(string) })
-}
-
-#[unsafe(no_mangle)]
 pub unsafe extern "C" fn maze_move_to(maze: &mut Maze, x: usize, y: usize) -> bool {
     maze.move_to_cell(x, y)
 }
@@ -176,19 +161,16 @@ pub unsafe extern "C" fn bitmap_renderer_to_bitmap(bitmap: &BitmapRenderer) -> &
     Box::leak(Box::new(bitmap.to_bitmap()))
 }
 
-#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn vec_u8_ptr(vec: &Vec<u8>) -> *const u8 {
     vec.as_ptr()
 }
 
-#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn vec_u8_length(vec: &Vec<u8>) -> usize {
     vec.len()
 }
 
-#[cfg(feature = "playground")]
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn free_vec_u8(vec: &mut Vec<u8>) {
     drop(unsafe { Box::from_raw(vec) })
