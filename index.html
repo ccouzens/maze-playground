@@ -31,7 +31,7 @@
 			<path id=route d=""></path>
 			<path id=walls d=""></path>
 		</svg>
-		<dialog id=optionsDialog aria-label="Configuration options for the maze" closedby=any>
+		<dialog id=optionsDialog aria-label=Options closedby=any>
 			<form method=dialog>
 				<label for=mazeSize>Size</label>
 				<input id=mazeSize type=range min=6 max=30 value=10 name=size>
@@ -43,8 +43,9 @@
 					<label><input type=radio name=algorithm value="wilson's" checked>Wilson's</label>
 				</fieldset>
 			</form>
+			<button command=close commandfor=optionsDialog>Close</button>
 		</dialog>
-		<dialog id=linksDialog aria-label=Hyperlinks closedby=any>
+		<dialog id=linksDialog aria-label=Links closedby=any>
 			<ul>
 				<li>
 					<a href=https://github.com/ccouzens target=_blank>Author</a>
@@ -56,13 +57,15 @@
 					<a href=rendering-playground.html target=_blank>Rendering playground</a>
 				</li>
 			</ul>
+			<button command=close commandfor=linksDialog>Close</button>
 		</dialog>
-		<dialog id=winDialog aria-label="Congratulations dialog" closedby=any>
+		<dialog id=winDialog aria-label=Congratulations closedby=any>
 			<p>Amazing work!</p>
 			<p>If you enjoyed this, please
 				<button value=share class=share-supported>share</button>
 				<span class=share-not-supported>share</span>
 				it with your friends.</p>
+			<button command=close commandfor=winDialog>Close</button>
 		</dialog>
 	</body>
 </html>
