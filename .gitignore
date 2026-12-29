@@ -5,5 +5,4 @@ gha-creds-*.json
 /src/computer.wasm
 /src/computer-playground.wasm
 /dist
-/dist-upload
 /.turbo

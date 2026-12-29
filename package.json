@@ -15,6 +15,7 @@
     "format:tombi": "tombi format ."
   },
   "devDependencies": {
+    "@google-cloud/storage": "^9.1.0",
     "vite": "^8.4.6"
   },
   "packageManager": "pnpm@12.21.0"

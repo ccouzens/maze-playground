@@ -1,0 +1,96 @@
+import { execFile as execFileCb } from "node:child_process";
+import { readdir, readFile } from "node:fs/promises";
+import { extname, join, posix, relative } from "node:path";
+import { promisify } from "node:util";
+import { brotliCompress, constants } from "node:zlib";
+import { Storage } from "@google-cloud/storage";
+
+const execFile = promisify(execFileCb);
+const compress = promisify(brotliCompress);
+
+const bucketName = "maze-playground";
+const distDir = "dist";
+
+const contentTypes: Record<string, string> = {
+  ".html": "text/html",
+  ".js": "text/javascript",
+  ".css": "text/css",
+  ".wasm": "application/wasm",
+  ".json": "application/json",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".glsl": "text/plain",
+  ".wgsl": "text/plain",
+  ".map": "application/json",
+};
+
+const skipCompression = new Set([".png"]);
+
+async function listFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const nested = await Promise.all(
+    entries.map(async (entry) => {
+      const full = join(dir, entry.name);
+      return entry.isDirectory() ? listFiles(full) : [full];
+    }),
+  );
+  return nested.flat();
+}
+
+const { stdout } = await execFile("git", ["rev-parse", "HEAD"]);
+const version = stdout.trim();
+
+const storage = new Storage();
+const bucket = storage.bucket(bucketName);
+
+async function upload(
+  objectName: string,
+  data: Buffer,
+  contentType: string,
+  compressBody: boolean,
+): Promise<void> {
+  const body = compressBody
+    ? await compress(data, {
+        params: {
+          [constants.BROTLI_PARAM_QUALITY]: constants.BROTLI_MAX_QUALITY,
+        },
+      })
+    : data;
+
+  await bucket.file(objectName).save(body, {
+    resumable: false,
+    metadata: {
+      contentType,
+      ...(compressBody ? { contentEncoding: "br" } : {}),
+    },
+  });
+  console.log(
+    `Uploaded ${objectName} (${body.length} B${compressBody ? " br" : ""})`,
+  );
+}
+
+const files = await listFiles(distDir);
+
+await Promise.all(
+  files.flatMap((file) => {
+    const ext = extname(file);
+    const contentType = contentTypes[ext];
+    if (!contentType) {
+      throw new Error(`Unknown content type for ${file}`);
+    }
+    const objectName = relative(distDir, file).split("\\").join(posix.sep);
+    const shouldCompress = !skipCompression.has(ext);
+    const targets = [objectName];
+
+    if (objectName === "index.html") {
+      targets.push(`game-${version}.html`, "game.html");
+    } else if (objectName === "rendering-playground.html") {
+      targets.push(`rendering-playground-${version}.html`);
+    }
+
+    const dataPromise = readFile(file);
+    return targets.map(async (target) =>
+      upload(target, await dataPromise, contentType, shouldCompress),
+    );
+  }),
+);
