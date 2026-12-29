@@ -15,7 +15,7 @@
     "format:tombi": "tombi format ."
   },
   "devDependencies": {
-    "vite": "^8.3.8"
+    "vite": "^8.4.6"
   },
   "packageManager": "pnpm@12.21.0"
 }
