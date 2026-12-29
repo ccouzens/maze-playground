@@ -38,6 +38,7 @@ export async function initialiseApp(window: WindowType) {
   const computer = await computerPromise;
 
   let maze: Maze | null = null;
+  let sharing = false;
 
   function renderAfterMove(): void {
     if (maze !== null) {
@@ -107,9 +108,8 @@ export async function initialiseApp(window: WindowType) {
       const value = ev.target.value;
       if (value === "new") {
         newMaze();
-      } else if (value === "share") {
-        const shareButton = ev.target;
-        shareButton.disabled = true;
+      } else if (value === "share" && !sharing) {
+        sharing = true;
         window.navigator
           .share({
             url: window.location.href,
@@ -117,7 +117,7 @@ export async function initialiseApp(window: WindowType) {
           })
           .catch(() => {})
           .finally(() => {
-            shareButton.disabled = false;
+            sharing = false;
           });
       }
     } else if (ev.target instanceof Node && mazeSvg.contains(ev.target)) {
