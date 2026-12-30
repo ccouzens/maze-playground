@@ -56,7 +56,7 @@ legend,
 p,
 input {
   text-box: trim-both cap alphabetic;
-  margin: 0;
+  margin: 0 var(--pad) 0 0;
 }
 
 h1,
@@ -172,13 +172,6 @@ dialog {
 
   fieldset {
     display: contents;
-
-    > label {
-      display: grid;
-      grid-template-columns: min-content 1fr;
-      align-items: center;
-      gap: var(--pad);
-    }
   }
 }
 
