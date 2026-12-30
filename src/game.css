@@ -57,7 +57,20 @@ p,
 input {
   text-box: trim-both cap alphabetic;
   margin: 0;
+}
+
+h1,
+button,
+a,
+label,
+legend,
+p,
+input {
   line-height: calc(1em + var(--pad));
+}
+
+input {
+  line-height: 1;
 }
 
 h1 {
