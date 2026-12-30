@@ -54,22 +54,14 @@ a,
 label,
 legend,
 p,
-input {
+input,
+span {
   line-height: calc(1em + var(--pad));
   text-box: trim-both cap alphabetic;
   margin: 0;
 }
 
-input[type=radio] {
-  margin: 0 var(--pad) 0 0;
-}
-
-label {
-  display: block;
-}
-
 h1 {
-  margin: 0;
   color: var(--main-text-color);
 }
 
@@ -154,20 +146,26 @@ dialog {
 }
 
 #optionsDialog form {
-  > *,
+  label,
+  > input,
   legend {
     display: block;
-  }
-
-  > input,
-  label,
-  legend {
+    width: stretch;
     padding-block: var(--pad);
-    width: 100%;
   }
 
   fieldset {
     display: contents;
+
+    label {
+      display: grid;
+      grid-template-columns: min-content 1fr;
+      gap: var(--pad);
+      align-items: center;
+      input {
+        margin-block: -1rem;
+      }
+    }
   }
 }
 
@@ -210,8 +208,7 @@ dialog {
     }
     button,
     h1 {
-      box-sizing: border-box;
-      width: 100%;
+      width: stretch;
       display: block;
       text-align: right;
     }
