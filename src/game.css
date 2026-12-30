@@ -6,7 +6,7 @@ legend {
 }
 
 :root {
-  --main-highlight-color: #0f0;
+  --main-highlight-color: #080;
   --header-background-color: color-mix(
     in srgb,
     var(--main-highlight-color) 30%,
@@ -150,6 +150,7 @@ dialog {
   label,
   legend {
     padding-block: var(--pad);
+    width: 100%;
   }
 
   fieldset {
@@ -212,6 +213,6 @@ dialog {
 
   #maze {
     padding-top: calc(var(--pad) + env(safe-area-inset-top));
-    padding-left: 1rem;
+    padding-left: var(--pad);
   }
 }
