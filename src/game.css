@@ -17,6 +17,7 @@ legend {
   background-color: var(--main-background-color);
   color-scheme: light dark;
   accent-color: var(--main-highlight-color);
+  --pad: 0.75rem;
 }
 
 * {
@@ -38,17 +39,21 @@ body {
 
 header {
   background-color: var(--header-background-color);
-  padding: max(1rem, env(safe-area-inset-top))
-    max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+  padding: calc(var(--pad) + env(safe-area-inset-top))
+    calc(var(--pad) + env(safe-area-inset-right)) 0
+    calc(var(--pad) + env(safe-area-inset-left));
   text-align: center;
+  button {
+    padding: var(--pad);
+  }
 }
 
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5em;
-  align-items: baseline;
-  justify-content: center;
+h1,
+button,
+a,
+label,
+legend {
+  line-height: 1;
 }
 
 h1 {
@@ -61,7 +66,7 @@ button {
   border: none;
   text-decoration-line: underline;
   cursor: pointer;
-  font-size: 1em;
+  font-size: 1rem;
   margin: 0;
   padding: 0;
   color: var(--main-text-color);
@@ -74,15 +79,23 @@ a {
 a:focus-visible,
 a:active,
 button:focus-visible,
-button:active {
-  border-color: var(--main-highlight-color);
+button:active,
+input:focus,
+label:focus-within {
   outline-color: var(--main-highlight-color);
+  outline-width: 1px;
+  outline-offset: -1px;
+  outline-style: solid;
+  > input {
+    outline-style: none;
+  }
 }
 
 #maze {
   flex-grow: 1;
-  padding: 1rem max(1rem, env(safe-area-inset-right))
-    max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  padding: var(--pad) calc(var(--pad) + env(safe-area-inset-right))
+    calc(var(--pad) + env(safe-area-inset-bottom))
+    calc(var(--pad) + env(safe-area-inset-left));
   min-width: 5rem;
   min-height: 5rem;
   aspect-ratio: 1;
@@ -106,7 +119,7 @@ button:active {
 }
 
 dialog {
-  padding: 0.5em 1em;
+  padding: var(--pad);
   color: var(--main-text-color);
   background-color: var(--main-background-color);
   border-color: var(--main-highlight-color);
@@ -136,7 +149,7 @@ dialog {
   > input,
   label,
   legend {
-    padding-block: 0.5em;
+    padding-block: var(--pad);
   }
 
   fieldset {
@@ -146,7 +159,7 @@ dialog {
       display: grid;
       grid-template-columns: min-content 1fr;
       align-items: baseline;
-      gap: 0.5em;
+      gap: var(--pad);
     }
   }
 }
@@ -159,7 +172,7 @@ dialog {
 
   li a {
     display: block;
-    padding-block: 0.5em;
+    padding: var(--pad);
   }
 }
 
@@ -180,17 +193,25 @@ dialog {
     flex-direction: row;
   }
 
-  nav {
-    flex-direction: column;
-  }
-
   header {
-    padding-right: 1rem;
-    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    display: block;
+    padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
+    padding-right: 0;
+    h1 {
+      padding: var(--pad);
+      padding-top: 0;
+    }
+    button,
+    h1 {
+      box-sizing: border-box;
+      width: 100%;
+      display: block;
+      text-align: right;
+    }
   }
 
   #maze {
-    padding-top: max(1rem, env(safe-area-inset-top));
+    padding-top: calc(var(--pad) + env(safe-area-inset-top));
     padding-left: 1rem;
   }
 }
