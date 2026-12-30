@@ -147,11 +147,23 @@ dialog {
 
 #optionsDialog form {
   label,
-  > input,
   legend {
     display: block;
     width: stretch;
-    padding-block: var(--pad);
+    padding: var(--pad);
+  }
+
+  label:has(#mazeSize) span,
+  legend {
+    display: block;
+    width: stretch;
+    padding-bottom: var(--pad);
+    font-weight: bold;
+  }
+
+  input#mazeSize {
+    display: block;
+    width: stretch;
   }
 
   fieldset {
