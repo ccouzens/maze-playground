@@ -64,8 +64,7 @@ button,
 a,
 label,
 legend,
-p,
-input {
+p {
   line-height: calc(1em + var(--pad));
 }
 
