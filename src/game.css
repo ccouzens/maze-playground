@@ -52,8 +52,12 @@ h1,
 button,
 a,
 label,
-legend {
+legend,
+p,
+input {
   text-box: trim-both cap alphabetic;
+  margin: 0;
+  line-height: calc(1em + var(--pad));
 }
 
 h1 {
@@ -102,6 +106,7 @@ label:focus-within {
   touch-action: pinch-zoom;
   user-select: none;
   background-color: var(--main-background-color);
+  overflow: visible;
 }
 
 #walls {
