@@ -55,21 +55,12 @@ label,
 legend,
 p,
 input {
+  line-height: calc(1em + var(--pad));
   text-box: trim-both cap alphabetic;
   margin: 0;
 }
 
-h1,
-button,
-a,
-label,
-legend,
-p {
-  line-height: calc(1em + var(--pad));
-}
-
-input {
-  line-height: 1;
+input[type=radio] {
   margin: 0 var(--pad) 0 0;
 }
 
