@@ -181,13 +181,13 @@ dialog {
   }
 }
 
-#linksDialog ul {
-  list-style: none;
-  padding: 0;
-  display: contents;
-  text-align: center;
-
-  li a {
+#linksDialog {
+  ul,
+  li {
+    display: contents;
+  }
+  a {
+    text-align: center;
     display: block;
     padding: var(--pad);
   }
