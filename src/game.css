@@ -72,6 +72,10 @@ input {
   line-height: 1;
 }
 
+label {
+  display: block;
+}
+
 h1 {
   margin: 0;
   color: var(--main-text-color);
