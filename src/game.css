@@ -177,7 +177,7 @@ dialog {
     > label {
       display: grid;
       grid-template-columns: min-content 1fr;
-      align-items: baseline;
+      align-items: center;
       gap: var(--pad);
     }
   }
