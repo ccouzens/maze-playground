@@ -82,7 +82,25 @@
   filter: url(#filter-motion-blur);
 }
 
-/* 9: Paper / grain embossed texture */
+/* 9: Cycle between material textures (paper, stone, wood, metal, water) */
 :root.win[data-animation="9"] #maze {
-  filter: url(#filter-paper-grain);
+  animation: 10s step-end infinite cycle-materials;
+}
+
+@keyframes cycle-materials {
+  0% {
+    filter: url(#filter-material-paper);
+  }
+  20% {
+    filter: url(#filter-material-stone);
+  }
+  40% {
+    filter: url(#filter-material-wood);
+  }
+  60% {
+    filter: url(#filter-material-metal);
+  }
+  80% {
+    filter: url(#filter-material-water);
+  }
 }

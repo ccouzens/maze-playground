@@ -87,16 +87,56 @@
 
 				<filter id=filter-motion-blur x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters=sRGB>
 					<feGaussianBlur in=SourceGraphic stdDeviation="0 0">
-						<animate attributeName=stdDeviation values="0 0;1.2 0;0 0;0 1.2;0 0" dur=3.5s repeatCount=indefinite />
+						<animate attributeName=stdDeviation values="0 0;0.35 0;0 0;0 0.35;0 0" dur=5s repeatCount=indefinite />
 					</feGaussianBlur>
 				</filter>
 
-				<filter id=filter-paper-grain x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters=sRGB>
+				<filter id=filter-material-paper x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters=sRGB>
 					<feTurbulence type=fractalNoise baseFrequency=0.65 numOctaves=3 stitchTiles=stitch result=noise />
-					<feDiffuseLighting in=noise lighting-color="#fff" surfaceScale=1.2 result=paper>
+					<feDiffuseLighting in=noise lighting-color="#fdf6e3" surfaceScale=1.2 result=tex>
 						<feDistantLight azimuth=45 elevation=60 />
 					</feDiffuseLighting>
-					<feBlend in=SourceGraphic in2=paper mode=multiply />
+					<feBlend in=SourceGraphic in2=tex mode=multiply />
+				</filter>
+
+				<filter id=filter-material-stone x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters=sRGB>
+					<feTurbulence type=fractalNoise baseFrequency=0.18 numOctaves=4 stitchTiles=stitch result=noise />
+					<feDiffuseLighting in=noise lighting-color="#d8dde3" surfaceScale=2.2 result=tex>
+						<feDistantLight azimuth=135 elevation=45 />
+					</feDiffuseLighting>
+					<feBlend in=SourceGraphic in2=tex mode=multiply />
+				</filter>
+
+				<filter id=filter-material-wood x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters=sRGB>
+					<feTurbulence type=fractalNoise baseFrequency="0.03 0.45" numOctaves=3 stitchTiles=stitch result=noise />
+					<feDiffuseLighting in=noise lighting-color="#deb887" surfaceScale=1.8 result=tex>
+						<feDistantLight azimuth=60 elevation=55 />
+					</feDiffuseLighting>
+					<feBlend in=SourceGraphic in2=tex mode=multiply />
+				</filter>
+
+				<filter id=filter-material-metal x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters=sRGB>
+					<feTurbulence type=fractalNoise baseFrequency="0.02 0.75" numOctaves=2 stitchTiles=stitch result=noise />
+					<feDiffuseLighting in=noise lighting-color="#e5eef5" surfaceScale=1.4 result=base>
+						<feDistantLight azimuth=90 elevation=55 />
+					</feDiffuseLighting>
+					<feSpecularLighting in=noise surfaceScale=1.6 specularConstant=0.9 specularExponent=18 lighting-color="#fff" result=spec>
+						<feDistantLight azimuth=45 elevation=50 />
+					</feSpecularLighting>
+					<feBlend in=SourceGraphic in2=base mode=multiply result=shaded />
+					<feComposite in=shaded in2=spec operator=arithmetic k1=0 k2=1 k3=0.4 k4=0 />
+				</filter>
+
+				<filter id=filter-material-water x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters=sRGB>
+					<feTurbulence type=turbulence baseFrequency=0.04 numOctaves=2 stitchTiles=stitch result=noise />
+					<feDiffuseLighting in=noise lighting-color="#d4f1f9" surfaceScale=2 result=base>
+						<feDistantLight azimuth=60 elevation=60 />
+					</feDiffuseLighting>
+					<feSpecularLighting in=noise surfaceScale=2.2 specularConstant=1 specularExponent=24 lighting-color="#fff" result=spec>
+						<feDistantLight azimuth=45 elevation=45 />
+					</feSpecularLighting>
+					<feBlend in=SourceGraphic in2=base mode=multiply result=shaded />
+					<feComposite in=shaded in2=spec operator=arithmetic k1=0 k2=1 k3=0.45 k4=0 />
 				</filter>
 			</defs>
 			<path id=route d=""></path>
