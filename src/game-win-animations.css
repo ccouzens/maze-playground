@@ -66,9 +66,31 @@
   filter: url("win-filters.svg#filter-spotlight");
 }
 
-/* 6: Ripple / hand-drawn wobble */
+/* 6: Ripple / hand-drawn wobble (CSS-driven for external SVG support) */
 :root.win[data-animation="6"] #mazeContent {
-  filter: url("win-filters.svg#filter-ripple");
+  animation: 3.6s steps(1, end) infinite ripple-drift;
+}
+
+@keyframes ripple-drift {
+  0%,
+  100% {
+    filter: url("win-filters.svg#filter-ripple-1");
+  }
+  16.67% {
+    filter: url("win-filters.svg#filter-ripple-2");
+  }
+  33.33% {
+    filter: url("win-filters.svg#filter-ripple-3");
+  }
+  50% {
+    filter: url("win-filters.svg#filter-ripple-4");
+  }
+  66.67% {
+    filter: url("win-filters.svg#filter-ripple-5");
+  }
+  83.33% {
+    filter: url("win-filters.svg#filter-ripple-6");
+  }
 }
 
 /* 7: Chromatic / prism flash */

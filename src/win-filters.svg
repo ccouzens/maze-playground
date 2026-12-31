@@ -100,7 +100,107 @@
     </filter>
 
     <filter
-      id="filter-ripple"
+      id="filter-ripple-1"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="2"
+        seed="1"
+        result="noise"
+      />
+      <feOffset in="noise" dx="-0.9" dy="-0.9" result="shifted-noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="shifted-noise"
+        scale="0.45"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+
+    <filter
+      id="filter-ripple-2"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.22"
+        numOctaves="2"
+        seed="2"
+        result="noise"
+      />
+      <feOffset in="noise" dx="0" dy="-1.1" result="shifted-noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="shifted-noise"
+        scale="0.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+
+    <filter
+      id="filter-ripple-3"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.26"
+        numOctaves="2"
+        seed="3"
+        result="noise"
+      />
+      <feOffset in="noise" dx="0.9" dy="-0.4" result="shifted-noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="shifted-noise"
+        scale="0.75"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+
+    <filter
+      id="filter-ripple-4"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.24"
+        numOctaves="2"
+        seed="4"
+        result="noise"
+      />
+      <feOffset in="noise" dx="0.9" dy="0.9" result="shifted-noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="shifted-noise"
+        scale="0.6"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+
+    <filter
+      id="filter-ripple-5"
       x="-25%"
       y="-25%"
       width="150%"
@@ -111,44 +211,42 @@
         type="fractalNoise"
         baseFrequency="0.2"
         numOctaves="2"
-        seed="1"
+        seed="5"
         result="noise"
-      >
-        <animate
-          attributeName="baseFrequency"
-          values="0.15;0.3;0.15"
-          dur="6s"
-          repeatCount="indefinite"
-        />
-      </feTurbulence>
-      <feOffset in="noise" dx="0" dy="0" result="shifted-noise">
-        <animate
-          attributeName="dx"
-          values="-1.2;1.2;1.2;-1.2;-1.2"
-          dur="8s"
-          repeatCount="indefinite"
-        />
-        <animate
-          attributeName="dy"
-          values="-1.2;-1.2;1.2;1.2;-1.2"
-          dur="8s"
-          repeatCount="indefinite"
-        />
-      </feOffset>
+      />
+      <feOffset in="noise" dx="-0.2" dy="1.1" result="shifted-noise" />
       <feDisplacementMap
         in="SourceGraphic"
         in2="shifted-noise"
-        scale="0.6"
+        scale="0.5"
         xChannelSelector="R"
         yChannelSelector="G"
-      >
-        <animate
-          attributeName="scale"
-          values="0.2;0.85;0.2"
-          dur="4s"
-          repeatCount="indefinite"
-        />
-      </feDisplacementMap>
+      />
+    </filter>
+
+    <filter
+      id="filter-ripple-6"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.18"
+        numOctaves="2"
+        seed="6"
+        result="noise"
+      />
+      <feOffset in="noise" dx="-1.1" dy="0.2" result="shifted-noise" />
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="shifted-noise"
+        scale="0.35"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
     </filter>
 
     <filter
