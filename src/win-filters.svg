@@ -61,13 +61,13 @@
       <feGaussianBlur in="SourceAlpha" stdDeviation="0.12" result="blur" />
       <feSpecularLighting
         in="blur"
-        surfaceScale="1.2"
-        specularConstant="1.1"
-        specularExponent="22"
+        surfaceScale="1.5"
+        specularConstant="1.2"
+        specularExponent="20"
         lighting-color="#fff"
         result="spec"
       >
-        <fePointLight x="5" y="5" z="5">
+        <fePointLight x="5" y="5" z="4">
           <animate
             attributeName="x"
             values="1;9;9;1;1"
@@ -109,14 +109,14 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.06"
+        baseFrequency="0.2"
         numOctaves="2"
         seed="1"
         result="noise"
       >
         <animate
           attributeName="baseFrequency"
-          values="0.04;0.09;0.04"
+          values="0.15;0.35;0.15"
           dur="6s"
           repeatCount="indefinite"
         />
@@ -124,13 +124,13 @@
       <feDisplacementMap
         in="SourceGraphic"
         in2="noise"
-        scale="0.35"
+        scale="0.6"
         xChannelSelector="R"
         yChannelSelector="G"
       >
         <animate
           attributeName="scale"
-          values="0.05;0.55;0.05"
+          values="0.15;0.9;0.15"
           dur="4s"
           repeatCount="indefinite"
         />
@@ -145,42 +145,33 @@
       height="130%"
       color-interpolation-filters="sRGB"
     >
-      <feColorMatrix
-        in="SourceGraphic"
-        type="matrix"
-        values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
-        result="r"
-      />
-      <feColorMatrix
-        in="SourceGraphic"
-        type="matrix"
-        values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
-        result="g"
-      />
-      <feColorMatrix
-        in="SourceGraphic"
-        type="matrix"
-        values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
-        result="b"
-      />
-      <feOffset in="r" dx="0" dy="0" result="r-off">
+      <feOffset in="SourceAlpha" dx="-0.2" dy="0" result="r-alpha">
         <animate
           attributeName="dx"
-          values="0;-0.25;0;0.1;0"
+          values="0;-0.35;0;0.2;0"
           dur="2s"
           repeatCount="indefinite"
         />
       </feOffset>
-      <feOffset in="b" dx="0" dy="0" result="b-off">
+      <feFlood flood-color="#f00" flood-opacity="0.65" result="r-color" />
+      <feComposite in="r-color" in2="r-alpha" operator="in" result="r" />
+
+      <feOffset in="SourceAlpha" dx="0.2" dy="0" result="b-alpha">
         <animate
           attributeName="dx"
-          values="0;0.25;0;-0.1;0"
+          values="0;0.35;0;-0.2;0"
           dur="2s"
           repeatCount="indefinite"
         />
       </feOffset>
-      <feBlend in="r-off" in2="g" mode="screen" result="rg" />
-      <feBlend in="rg" in2="b-off" mode="screen" />
+      <feFlood flood-color="#08f" flood-opacity="0.65" result="b-color" />
+      <feComposite in="b-color" in2="b-alpha" operator="in" result="b" />
+
+      <feMerge>
+        <feMergeNode in="r" />
+        <feMergeNode in="b" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
     </filter>
 
     <filter
@@ -211,20 +202,30 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.65"
+        baseFrequency="1.8"
         numOctaves="3"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#fdf6e3"
-        surfaceScale="1.2"
+        lighting-color="#f5e6c8"
+        surfaceScale="1.4"
         result="tex"
       >
         <feDistantLight azimuth="45" elevation="60" />
       </feDiffuseLighting>
-      <feBlend in="SourceGraphic" in2="tex" mode="multiply" />
+      <feComposite
+        in="SourceGraphic"
+        in2="tex"
+        operator="arithmetic"
+        k1="0"
+        k2="0.45"
+        k3="0.55"
+        k4="0"
+        result="mixed"
+      />
+      <feComposite in="mixed" in2="SourceAlpha" operator="in" />
     </filter>
 
     <filter
@@ -237,20 +238,30 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.18"
+        baseFrequency="0.9"
         numOctaves="4"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#d8dde3"
-        surfaceScale="2.2"
+        lighting-color="#b8c0c8"
+        surfaceScale="2.6"
         result="tex"
       >
         <feDistantLight azimuth="135" elevation="45" />
       </feDiffuseLighting>
-      <feBlend in="SourceGraphic" in2="tex" mode="multiply" />
+      <feComposite
+        in="SourceGraphic"
+        in2="tex"
+        operator="arithmetic"
+        k1="0"
+        k2="0.35"
+        k3="0.65"
+        k4="0"
+        result="mixed"
+      />
+      <feComposite in="mixed" in2="SourceAlpha" operator="in" />
     </filter>
 
     <filter
@@ -263,20 +274,30 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.03 0.45"
+        baseFrequency="0.15 2.2"
         numOctaves="3"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#deb887"
-        surfaceScale="1.8"
+        lighting-color="#d2995c"
+        surfaceScale="2"
         result="tex"
       >
         <feDistantLight azimuth="60" elevation="55" />
       </feDiffuseLighting>
-      <feBlend in="SourceGraphic" in2="tex" mode="multiply" />
+      <feComposite
+        in="SourceGraphic"
+        in2="tex"
+        operator="arithmetic"
+        k1="0"
+        k2="0.3"
+        k3="0.7"
+        k4="0"
+        result="mixed"
+      />
+      <feComposite in="mixed" in2="SourceAlpha" operator="in" />
     </filter>
 
     <filter
@@ -289,39 +310,50 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.02 0.75"
+        baseFrequency="0.12 3.5"
         numOctaves="2"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#e5eef5"
-        surfaceScale="1.4"
+        lighting-color="#cfd8e3"
+        surfaceScale="1.6"
         result="base"
       >
         <feDistantLight azimuth="90" elevation="55" />
       </feDiffuseLighting>
       <feSpecularLighting
         in="noise"
-        surfaceScale="1.6"
-        specularConstant="0.9"
+        surfaceScale="1.8"
+        specularConstant="1.1"
         specularExponent="18"
         lighting-color="#fff"
         result="spec"
       >
         <feDistantLight azimuth="45" elevation="50" />
       </feSpecularLighting>
-      <feBlend in="SourceGraphic" in2="base" mode="multiply" result="shaded" />
       <feComposite
-        in="shaded"
+        in="base"
         in2="spec"
         operator="arithmetic"
         k1="0"
-        k2="1"
-        k3="0.4"
+        k2="0.75"
+        k3="0.5"
         k4="0"
+        result="tex"
       />
+      <feComposite
+        in="SourceGraphic"
+        in2="tex"
+        operator="arithmetic"
+        k1="0"
+        k2="0.25"
+        k3="0.75"
+        k4="0"
+        result="mixed"
+      />
+      <feComposite in="mixed" in2="SourceAlpha" operator="in" />
     </filter>
 
     <filter
@@ -334,39 +366,50 @@
     >
       <feTurbulence
         type="turbulence"
-        baseFrequency="0.04"
+        baseFrequency="0.35"
         numOctaves="2"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#d4f1f9"
-        surfaceScale="2"
+        lighting-color="#7fd8f5"
+        surfaceScale="2.2"
         result="base"
       >
         <feDistantLight azimuth="60" elevation="60" />
       </feDiffuseLighting>
       <feSpecularLighting
         in="noise"
-        surfaceScale="2.2"
-        specularConstant="1"
-        specularExponent="24"
+        surfaceScale="2.4"
+        specularConstant="1.1"
+        specularExponent="22"
         lighting-color="#fff"
         result="spec"
       >
         <feDistantLight azimuth="45" elevation="45" />
       </feSpecularLighting>
-      <feBlend in="SourceGraphic" in2="base" mode="multiply" result="shaded" />
       <feComposite
-        in="shaded"
+        in="base"
         in2="spec"
         operator="arithmetic"
         k1="0"
-        k2="1"
-        k3="0.45"
+        k2="0.7"
+        k3="0.55"
         k4="0"
+        result="tex"
       />
+      <feComposite
+        in="SourceGraphic"
+        in2="tex"
+        operator="arithmetic"
+        k1="0"
+        k2="0.25"
+        k3="0.75"
+        k4="0"
+        result="mixed"
+      />
+      <feComposite in="mixed" in2="SourceAlpha" operator="in" />
     </filter>
   </defs>
 </svg>

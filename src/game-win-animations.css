@@ -62,17 +62,17 @@
 }
 
 /* 5: Moving specular spotlight / embossed maze */
-:root.win[data-animation="5"] #maze {
+:root.win[data-animation="5"] #mazeContent {
   filter: url("win-filters.svg#filter-spotlight");
 }
 
 /* 6: Ripple / hand-drawn wobble */
-:root.win[data-animation="6"] #maze {
+:root.win[data-animation="6"] #mazeContent {
   filter: url("win-filters.svg#filter-ripple");
 }
 
 /* 7: Chromatic / prism flash */
-:root.win[data-animation="7"] #maze {
+:root.win[data-animation="7"] #mazeContent {
   filter: url("win-filters.svg#filter-chromatic");
 }
 
@@ -83,12 +83,13 @@
 }
 
 /* 9: Cycle between material textures (paper, stone, wood, metal, water) */
-:root.win[data-animation="9"] #maze {
-  animation: 10s step-end infinite cycle-materials;
+:root.win[data-animation="9"] #mazeContent {
+  animation: 10s steps(1, end) infinite cycle-materials;
 }
 
 @keyframes cycle-materials {
-  0% {
+  0%,
+  100% {
     filter: url("win-filters.svg#filter-material-paper");
   }
   20% {
