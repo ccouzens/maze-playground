@@ -189,21 +189,47 @@
     </filter>
 
     <filter
-      id="filter-motion-blur"
+      id="filter-motion-blur-h1"
       x="-25%"
       y="-25%"
       width="150%"
       height="150%"
       color-interpolation-filters="sRGB"
     >
-      <feGaussianBlur in="SourceGraphic" stdDeviation="0 0">
-        <animate
-          attributeName="stdDeviation"
-          values="0 0;0.35 0;0 0;0 0.35;0 0"
-          dur="5s"
-          repeatCount="indefinite"
-        />
-      </feGaussianBlur>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.25 0" />
+    </filter>
+
+    <filter
+      id="filter-motion-blur-h2"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.5 0" />
+    </filter>
+
+    <filter
+      id="filter-motion-blur-v1"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0 0.25" />
+    </filter>
+
+    <filter
+      id="filter-motion-blur-v2"
+      x="-25%"
+      y="-25%"
+      width="150%"
+      height="150%"
+      color-interpolation-filters="sRGB"
+    >
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0 0.5" />
     </filter>
 
     <filter
@@ -216,16 +242,16 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="1.8"
+        baseFrequency="0.55"
         numOctaves="3"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#e8d6b3"
-        diffuseConstant="0.8"
-        surfaceScale="1.4"
+        lighting-color="#d8d0c0"
+        diffuseConstant="0.9"
+        surfaceScale="0.7"
         result="tex"
       >
         <feDistantLight azimuth="45" elevation="55" />
@@ -246,7 +272,7 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.9"
+        baseFrequency="0.18"
         numOctaves="4"
         stitchTiles="stitch"
         result="noise"
@@ -254,11 +280,11 @@
       <feDiffuseLighting
         in="noise"
         lighting-color="#b8c0c8"
-        diffuseConstant="0.85"
-        surfaceScale="2.6"
+        diffuseConstant="0.9"
+        surfaceScale="1"
         result="tex"
       >
-        <feDistantLight azimuth="135" elevation="45" />
+        <feDistantLight azimuth="135" elevation="48" />
       </feDiffuseLighting>
       <feMerge>
         <feMergeNode in="tex" />
@@ -276,16 +302,16 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.15 2.2"
+        baseFrequency="0.04 0.45"
         numOctaves="3"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#cf9355"
-        diffuseConstant="0.85"
-        surfaceScale="2"
+        lighting-color="#c9b092"
+        diffuseConstant="0.9"
+        surfaceScale="0.8"
         result="tex"
       >
         <feDistantLight azimuth="60" elevation="55" />
@@ -306,25 +332,25 @@
     >
       <feTurbulence
         type="fractalNoise"
-        baseFrequency="0.12 3.5"
+        baseFrequency="0.03 0.7"
         numOctaves="2"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#9fb0c2"
-        diffuseConstant="0.85"
-        surfaceScale="1.6"
+        lighting-color="#b4bec9"
+        diffuseConstant="0.9"
+        surfaceScale="0.7"
         result="base"
       >
         <feDistantLight azimuth="90" elevation="55" />
       </feDiffuseLighting>
       <feSpecularLighting
         in="noise"
-        surfaceScale="1.8"
-        specularConstant="0.9"
-        specularExponent="18"
+        surfaceScale="0.8"
+        specularConstant="0.45"
+        specularExponent="20"
         lighting-color="#fff"
         result="spec"
       >
@@ -335,8 +361,8 @@
         in2="spec"
         operator="arithmetic"
         k1="0"
-        k2="0.85"
-        k3="0.45"
+        k2="0.9"
+        k3="0.3"
         k4="0"
         result="tex"
       />
@@ -356,24 +382,24 @@
     >
       <feTurbulence
         type="turbulence"
-        baseFrequency="0.35"
+        baseFrequency="0.06"
         numOctaves="2"
         stitchTiles="stitch"
         result="noise"
       />
       <feDiffuseLighting
         in="noise"
-        lighting-color="#5cc0e0"
-        diffuseConstant="0.85"
-        surfaceScale="2.2"
+        lighting-color="#9dc2d4"
+        diffuseConstant="0.9"
+        surfaceScale="0.9"
         result="base"
       >
         <feDistantLight azimuth="60" elevation="55" />
       </feDiffuseLighting>
       <feSpecularLighting
         in="noise"
-        surfaceScale="2.4"
-        specularConstant="1"
+        surfaceScale="1"
+        specularConstant="0.5"
         specularExponent="22"
         lighting-color="#fff"
         result="spec"
@@ -385,8 +411,8 @@
         in2="spec"
         operator="arithmetic"
         k1="0"
-        k2="0.8"
-        k3="0.5"
+        k2="0.9"
+        k3="0.3"
         k4="0"
         result="tex"
       />

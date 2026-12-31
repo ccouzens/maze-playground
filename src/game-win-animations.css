@@ -76,10 +76,36 @@
   filter: url("win-filters.svg#filter-chromatic");
 }
 
-/* 8: Directional 1D motion-blur wipe */
+/* 8: Directional 1D motion-blur pulse (CSS-driven for external SVG support) */
 :root.win[data-animation="8"] #route,
 :root.win[data-animation="8"] #walls {
-  filter: url("win-filters.svg#filter-motion-blur");
+  animation: 4s steps(1, end) infinite motion-blur-pulse;
+}
+
+@keyframes motion-blur-pulse {
+  0%,
+  12%,
+  50%,
+  62%,
+  100% {
+    filter: none;
+  }
+  18%,
+  44% {
+    filter: url("win-filters.svg#filter-motion-blur-h1");
+  }
+  26%,
+  36% {
+    filter: url("win-filters.svg#filter-motion-blur-h2");
+  }
+  68%,
+  94% {
+    filter: url("win-filters.svg#filter-motion-blur-v1");
+  }
+  76%,
+  86% {
+    filter: url("win-filters.svg#filter-motion-blur-v2");
+  }
 }
 
 /* 9: Cycle between material textures (paper, stone, wood, metal, water) */
