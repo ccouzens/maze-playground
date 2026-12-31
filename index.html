@@ -7,6 +7,7 @@
 		<link rel=stylesheet href=src/game.css>
 		<script src=src/game.ts type=module></script>
 		<link rel=preload href=src/computer.wasm as=fetch crossorigin>
+		<link rel=preload href=src/win-filters.svg as=image type=image/svg+xml>
 		<link rel=manifest href=manifest.json>
 		<link rel=icon href=icon.svg>
 		<title>Maze</title>
@@ -28,8 +29,10 @@
 			</nav>
 		</header>
 		<svg id=maze xmlns="http://www.w3.org/2000/svg" aria-label="line drawing of a maze" role=main>
-			<path id=route d=""></path>
-			<path id=walls d=""></path>
+			<g id=mazeContent>
+				<path id=route d=""></path>
+				<path id=walls d=""></path>
+			</g>
 		</svg>
 		<dialog id=optionsDialog aria-label=Options closedby=any>
 			<form method=dialog>

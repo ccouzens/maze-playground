@@ -45,3 +45,111 @@
     stroke-width: 0.98;
   }
 }
+
+/* 3: Multi-layer neon glow on #route */
+:root.win[data-animation="3"] #route {
+  filter: url("win-filters.svg#filter-neon-glow");
+}
+
+/* 4: Liquid / gooey walls paired with expanding stroke-width */
+:root.win[data-animation="4"] #route {
+  animation: 5s infinite alternate fade-to-transparent;
+}
+
+:root.win[data-animation="4"] #walls {
+  filter: url("win-filters.svg#filter-gooey-walls");
+  animation: 5s linear calc(-5s / 4) infinite alternate expand-to-0-99;
+}
+
+/* 5: Moving specular spotlight / embossed maze */
+:root.win[data-animation="5"] #mazeContent {
+  filter: url("win-filters.svg#filter-spotlight");
+}
+
+/* 6: Ripple / hand-drawn wobble (CSS-driven for external SVG support) */
+:root.win[data-animation="6"] #mazeContent {
+  animation: 3.6s steps(1, end) infinite ripple-drift;
+}
+
+@keyframes ripple-drift {
+  0%,
+  100% {
+    filter: url("win-filters.svg#filter-ripple-1");
+  }
+  16.67% {
+    filter: url("win-filters.svg#filter-ripple-2");
+  }
+  33.33% {
+    filter: url("win-filters.svg#filter-ripple-3");
+  }
+  50% {
+    filter: url("win-filters.svg#filter-ripple-4");
+  }
+  66.67% {
+    filter: url("win-filters.svg#filter-ripple-5");
+  }
+  83.33% {
+    filter: url("win-filters.svg#filter-ripple-6");
+  }
+}
+
+/* 7: Chromatic / prism flash */
+:root.win[data-animation="7"] #mazeContent {
+  filter: url("win-filters.svg#filter-chromatic");
+}
+
+/* 8: Directional 1D motion-blur pulse (CSS-driven for external SVG support) */
+:root.win[data-animation="8"] #route,
+:root.win[data-animation="8"] #walls {
+  animation: 4s steps(1, end) infinite motion-blur-pulse;
+}
+
+@keyframes motion-blur-pulse {
+  0%,
+  12%,
+  50%,
+  62%,
+  100% {
+    filter: none;
+  }
+  18%,
+  44% {
+    filter: url("win-filters.svg#filter-motion-blur-h1");
+  }
+  26%,
+  36% {
+    filter: url("win-filters.svg#filter-motion-blur-h2");
+  }
+  68%,
+  94% {
+    filter: url("win-filters.svg#filter-motion-blur-v1");
+  }
+  76%,
+  86% {
+    filter: url("win-filters.svg#filter-motion-blur-v2");
+  }
+}
+
+/* 9: Cycle between material textures (paper, stone, wood, metal, water) */
+:root.win[data-animation="9"] #mazeContent {
+  animation: 10s steps(1, end) infinite cycle-materials;
+}
+
+@keyframes cycle-materials {
+  0%,
+  100% {
+    filter: url("win-filters.svg#filter-material-paper");
+  }
+  20% {
+    filter: url("win-filters.svg#filter-material-stone");
+  }
+  40% {
+    filter: url("win-filters.svg#filter-material-wood");
+  }
+  60% {
+    filter: url("win-filters.svg#filter-material-metal");
+  }
+  80% {
+    filter: url("win-filters.svg#filter-material-water");
+  }
+}

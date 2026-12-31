@@ -88,7 +88,7 @@ export async function initialiseApp(window: WindowType) {
       "viewBox",
       `-0.125 -0.125 ${computer.maze_width(maze) + 0.25} ${computer.maze_height(maze) + 0.25}`,
     );
-    root.dataset["animation"] = `${Math.floor(Math.random() * 2) + 1}`;
+    root.dataset["animation"] = `${Math.floor(Math.random() * 9) + 1}`;
     renderAfterMove();
   }
 
