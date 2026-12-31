@@ -45,3 +45,44 @@
     stroke-width: 0.98;
   }
 }
+
+/* 3: Multi-layer neon glow on #route */
+:root.win[data-animation="3"] #route {
+  filter: url(#filter-neon-glow);
+}
+
+/* 4: Liquid / gooey walls paired with expanding stroke-width */
+:root.win[data-animation="4"] #route {
+  animation: 5s infinite alternate fade-to-transparent;
+}
+
+:root.win[data-animation="4"] #walls {
+  filter: url(#filter-gooey-walls);
+  animation: 5s linear calc(-5s / 4) infinite alternate expand-to-0-99;
+}
+
+/* 5: Moving specular spotlight / embossed maze */
+:root.win[data-animation="5"] #maze {
+  filter: url(#filter-spotlight);
+}
+
+/* 6: Ripple / hand-drawn wobble */
+:root.win[data-animation="6"] #maze {
+  filter: url(#filter-ripple);
+}
+
+/* 7: Chromatic / prism flash */
+:root.win[data-animation="7"] #maze {
+  filter: url(#filter-chromatic);
+}
+
+/* 8: Directional 1D motion-blur wipe */
+:root.win[data-animation="8"] #route,
+:root.win[data-animation="8"] #walls {
+  filter: url(#filter-motion-blur);
+}
+
+/* 9: Paper / grain embossed texture */
+:root.win[data-animation="9"] #maze {
+  filter: url(#filter-paper-grain);
+}
