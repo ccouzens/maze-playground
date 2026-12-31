@@ -2,7 +2,7 @@
   (not (prefers-reduced-motion));
 
 @function --shadow-distance(--elevation <number>) {
-  result: calc(var(--pad) * var(--elevation));
+  result: calc(12px * var(--elevation));
 }
 
 @function --shadow-alpha(--elevation <number>) {
