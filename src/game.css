@@ -1,13 +1,6 @@
 @import url("game-win-animations.css") screen and (update: fast) and
   (not (prefers-reduced-motion));
 
-@function --shadow(--elevation <number>) {
-  --distance: calc(var(--pad) * var(--elevation));
-  --alpha: clamp(0.18, calc(0.5 - var(--elevation) * 0.12), 0.5);
-  result: var(--distance) var(--distance) var(--distance)
-    rgb(0 0 0 / var(--alpha));
-}
-
 legend {
   all: unset;
 }
@@ -52,7 +45,7 @@ header {
     calc(var(--pad) + env(safe-area-inset-right)) 0
     calc(var(--pad) + env(safe-area-inset-left));
   text-align: center;
-  box-shadow: --shadow(1);
+  filter: url("shadows.svg#shadow-header-portrait");
   button {
     padding: var(--pad);
   }
@@ -116,7 +109,7 @@ label:focus-within {
   touch-action: pinch-zoom;
   user-select: none;
   overflow: visible;
-  filter: drop-shadow(--shadow(0.5));
+  filter: url("shadows.svg#shadow-maze");
 }
 
 #walls {
@@ -139,7 +132,7 @@ dialog {
   background-color: var(--main-background-color);
   border-color: var(--main-highlight-color);
   border-width: thin;
-  box-shadow: --shadow(2);
+  filter: url("shadows.svg#shadow-dialog");
 }
 
 @media (update: fast) {
@@ -225,6 +218,7 @@ dialog {
     display: block;
     padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
     padding-right: 0;
+    filter: url("shadows.svg#shadow-header-landscape");
     h1 {
       padding: var(--pad);
       padding-top: 0;
