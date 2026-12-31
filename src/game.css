@@ -64,11 +64,17 @@ header {
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    height: calc(--shadow-distance(1) * 2);
+    height: calc(--shadow-distance(1) * 2.5);
+    --alpha: --shadow-alpha(1);
+    --direction: to bottom;
     background: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / --shadow-alpha(1)),
-      transparent
+      var(--direction),
+      rgb(0 0 0 / calc(var(--alpha) * 0.977)) 0%,
+      rgb(0 0 0 / calc(var(--alpha) * 0.841)) 20%,
+      rgb(0 0 0 / calc(var(--alpha) * 0.5)) 40%,
+      rgb(0 0 0 / calc(var(--alpha) * 0.159)) 60%,
+      rgb(0 0 0 / calc(var(--alpha) * 0.023)) 80%,
+      transparent 100%
     );
     pointer-events: none;
   }
@@ -248,13 +254,9 @@ dialog {
       inset-inline: auto;
       inset-block: 0;
       left: 100%;
-      width: calc(--shadow-distance(1) * 2);
+      width: calc(--shadow-distance(1) * 2.5);
       height: auto;
-      background: linear-gradient(
-        to right,
-        rgb(0 0 0 / --shadow-alpha(1)),
-        transparent
-      );
+      --direction: to right;
     }
     h1 {
       padding: var(--pad);
