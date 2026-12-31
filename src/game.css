@@ -1,11 +1,18 @@
 @import url("game-win-animations.css") screen and (update: fast) and
   (not (prefers-reduced-motion));
 
+@function --shadow-distance(--elevation <number>) {
+  result: calc(var(--pad) * var(--elevation));
+}
+
+@function --shadow-alpha(--elevation <number>) {
+  result: clamp(0.18, calc(0.5 - var(--elevation) * 0.12), 0.5);
+}
+
 @function --shadow(--elevation <number>) {
-  --distance: calc(var(--pad) * var(--elevation));
-  --alpha: clamp(0.18, calc(0.5 - var(--elevation) * 0.12), 0.5);
+  --distance: --shadow-distance(var(--elevation));
   result: var(--distance) var(--distance) var(--distance)
-    rgb(0 0 0 / var(--alpha));
+    rgb(0 0 0 / --shadow-alpha(var(--elevation)));
 }
 
 legend {
@@ -52,7 +59,19 @@ header {
     calc(var(--pad) + env(safe-area-inset-right)) 0
     calc(var(--pad) + env(safe-area-inset-left));
   text-align: center;
-  box-shadow: --shadow(1);
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: calc(--shadow-distance(1) * 2);
+    background: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / --shadow-alpha(1)),
+      transparent
+    );
+    pointer-events: none;
+  }
   button {
     padding: var(--pad);
   }
@@ -225,6 +244,18 @@ dialog {
     display: block;
     padding-bottom: calc(var(--pad) + env(safe-area-inset-bottom));
     padding-right: 0;
+    &::after {
+      inset-inline: auto;
+      inset-block: 0;
+      left: 100%;
+      width: calc(--shadow-distance(1) * 2);
+      height: auto;
+      background: linear-gradient(
+        to right,
+        rgb(0 0 0 / --shadow-alpha(1)),
+        transparent
+      );
+    }
     h1 {
       padding: var(--pad);
       padding-top: 0;
